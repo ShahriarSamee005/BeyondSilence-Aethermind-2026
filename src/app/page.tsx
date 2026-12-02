@@ -24,20 +24,23 @@ export default function RootPage() {
         <main className="grid min-h-dvh place-items-center p-6">
           <div role="status" className="flex flex-col items-center gap-4 text-center">
             <BrandMark />
-            <p className="font-display text-h2">{en.common.appName}</p>
-            <p className="text-ink-muted">{en.common.redirecting}</p>
-            <p lang="bn" className="text-ink-muted">
+            <p className="text-h2 font-extrabold">{en.common.appName}</p>
+            <p className="text-muted-foreground">{en.common.redirecting}</p>
+            <p lang="bn" className="text-muted-foreground">
               {bn.common.redirecting}
             </p>
             <noscript>
               <span className="flex gap-4">
-                <Link href="/en/" className="text-amber-text underline underline-offset-4">
+                <Link
+                  href="/en/"
+                  className="font-semibold text-primary-text underline underline-offset-4"
+                >
                   {en.common.continueInLocale}
                 </Link>
                 <Link
                   href="/bn/"
                   lang="bn"
-                  className="text-amber-text underline underline-offset-4"
+                  className="font-semibold text-primary-text underline underline-offset-4"
                 >
                   {bn.common.continueInLocale}
                 </Link>

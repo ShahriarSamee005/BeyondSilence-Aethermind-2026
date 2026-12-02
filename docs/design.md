@@ -19,7 +19,7 @@
    need no captions, but every video has written steps next to it.
 3. **Honest claims.** Never write "translate any sign" or "full sentences". Write
    "recognizes signs from our lesson vocabulary". Every mocked AI result carries a
-   visible **"Demo — simulated result"** tag.
+   visible **"Demo: simulated result"** tag.
 4. **The business model is part of the design, not a footnote.** It counts for about 45%
    of the Round 1 score together with the problem story. It gets its own page
    (`/institutions`), a pricing page, and visible hooks inside the app (Premium
@@ -36,7 +36,7 @@
 | | |
 |---|---|
 | **Feeling** | Warm, hopeful, human, trustworthy, encouraging. Not cold, not "techy". |
-| **Concept** | *Light breaking the silence.* Honey-amber glow spreading across a calm, warm base. |
+| **Concept** | *Light breaking the silence.* Bangladesh-flag green spreading across a calm base, with a small spark of red. |
 | **Voice** | Short sentences. Friendly. Speaks to children and non-technical adults. Celebrates effort ("Nice try! Lift your thumb a little higher"). Never blames ("Wrong"). |
 | **Motifs** | Hands / sign icons, soft light rays and glows, confidence meters, progress rings, gentle wave lines (sound → shape). |
 
@@ -55,87 +55,97 @@
 
 ## 2. Design tokens
 
-All colors were checked against WCAG 2.1. Ratios are listed so nobody has to re-guess.
+Brand: the Bangladesh flag. **Green leads, red is a small accent.** Values live in
+`src/styles/globals.css` (`:root` = light, `.dark` = dark) and are mapped to Tailwind with
+`@theme inline`. Components never use hex, only the utilities (`bg-primary`,
+`text-primary-text`, …). Theme follows the system by default (next-themes,
+`attribute="class"`, `defaultTheme="system"`, `enableSystem`).
 
-### 2.1 Color — Light mode (default)
+Contrast ratios were measured (WCAG 2.1). ⚠ marks pairs that fail; see §2.7.
 
-| Token | Hex | Use | Contrast |
+### 2.1 Color tokens
+
+| Token | Light | Dark | Use |
 |---|---|---|---|
-| `--bg` | `#FFFBF5` | Page background (warm cream) | — |
-| `--surface` | `#FFFFFF` | Cards, panels | — |
-| `--surface-2` | `#FFF3E0` | Tinted cards, selected rows, highlights | — |
-| `--ink` | `#1F1A14` | Main text | 16.8 : 1 on bg ✅ AAA |
-| `--ink-muted` | `#5C5247` | Secondary text | 7.4 : 1 on bg ✅ AAA |
-| `--border` | `#E7D9C4` | Decorative dividers only | 1.4 : 1 (decoration only) |
-| `--border-strong` | `#9C8A72` | Input borders, outlined buttons | 3.2 : 1 ✅ (UI ≥ 3:1) |
-| `--honey` | `#F5A524` | **Fills only**: primary buttons, rings, glows | ⚠️ 2.0 : 1. **Never use as text or thin icons** |
-| `--on-honey` | `#1F1A14` | Text/icons on honey fills | 8.5 : 1 ✅ AAA |
-| `--amber-text` | `#B45309` | Links, amber text, active nav label | 4.9 : 1 on bg ✅ AA |
-| `--teal` | `#0F766E` | **Translate pillar** accent (secondary) | 5.3 : 1 ✅ AA |
-| `--success` | `#15803D` | Passed, mastered | 4.9 : 1 ✅ AA |
-| `--danger` | `#B91C1C` | Errors (rare, gentle use) | 6.3 : 1 ✅ AA |
+| `--background` | `#F4F3EC` | `#06120D` | Page |
+| `--background-2` | `#ECEEE6` | `#0B2219` | Sidebar, top bar, bottom nav, sheets |
+| `--background-3` | `#E3E7DE` | `#103024` | Inputs, table headers, segmented controls |
+| `--surface` | `#FFFFFF` | `#0E281E` | Cards, dialogs, rows, popovers |
+| `--surface-hover` | `#F1F4EE` | `#163A2C` | Hovered / pressed / selected card or row |
+| `--border` | `rgba(6,18,13,.10)` | `rgba(173,224,196,.16)` | Hairlines, card borders (decorative) |
+| `--border-strong` | `rgba(6,18,13,.22)` | `rgba(173,224,196,.30)` | Emphasised dividers ⚠ below 3:1 for input borders |
+| `--foreground` | `#0B1F17` | `#F2F0E8` | Main text |
+| `--muted-foreground` | `#4A6157` | `#9DB5A8` | Secondary text, placeholders |
+| `--subtle-foreground` | `#7A8E84` | `#5F7A6C` | Disabled / decorative only ⚠ fails AA as text |
+| `--primary` | `#1A8456` | `#2FB27A` | Primary buttons, solid hero tile, switches on |
+| `--primary-hover` | `#156B46` | `#5FD39F` | Primary button hover |
+| `--primary-foreground` | `#FFFFFF` | `#06120D` | Text/icons on primary |
+| `--primary-text` | `#17784F` | `#5FD39F` | Green used as text or icon (links, eyebrows) |
+| `--primary-soft` | `rgba(26,132,86,.12)` | `rgba(47,178,122,.18)` | Selected / success fills, ghost icon tiles |
+| `--accent` | `#C8202C` | `#E8343F` | Flag red: live dot, alerts, destructive. **1–2 elements per screen max.** |
+| `--accent-foreground` | `#FFFFFF` | `#FFFFFF` | Text on accent ⚠ dark 4.20:1 |
+| `--accent-soft` | `rgba(200,32,44,.10)` | `rgba(232,52,63,.20)` | Alert backgrounds |
+| `--warning` | `#9A6B00` | `#E9B949` | Only "almost right" (60–84%). Use on surface. |
+| `--ring` | `#1A8456` | `#5FD39F` | Focus ring |
+| `--brand-logo` | `#006B4F` | `#006B4F` | Only behind the logo |
 
-### 2.2 Color — Warm dark mode
+shadcn aliases (`card`, `popover`, `secondary`, `muted`, `destructive`, `input`) point at
+the tokens above. ⚠ shadcn's `accent` means "menu hover"; ours is red, so shadcn
+components must use `bg-surface-hover` for hovers.
 
-| Token | Hex | Contrast |
-|---|---|---|
-| `--bg` | `#14110D` | — |
-| `--surface` | `#1E1914` | — |
-| `--surface-2` | `#2A231B` | — |
-| `--ink` | `#F7EFE3` | 16.5 : 1 ✅ |
-| `--ink-muted` | `#B8AA98` | 8.3 : 1 ✅ |
-| `--border` | `#3A3128` | decorative |
-| `--border-strong` | `#7A6B59` | 3.7 : 1 ✅ |
-| `--honey` | `#FBBF4C` | 11.4 : 1 (in dark mode it *can* be text) |
-| `--on-honey` | `#14110D` | 11.4 : 1 ✅ |
-| `--amber-text` | `#FBBF4C` | 11.4 : 1 ✅ |
-| `--teal` | `#2DD4BF` | 10.1 : 1 ✅ |
-| `--success` | `#4ADE80` | 10.8 : 1 ✅ |
-| `--danger` | `#F87171` | 6.8 : 1 ✅ |
+### 2.2 Shadows and page glow
+- **Light:** soft two-layer `0 1px 2px rgba(6,18,13,.06), 0 8px 24px rgba(6,18,13,.06)`.
+- **Dark:** deep `0 30px 80px rgba(0,0,0,.45)`, plus a faint green radial glow
+  (`rgba(47,178,122,.15)`) at the top right of the page. The border does most of the work.
+- Utility: `shadow-card`.
 
 ### 2.3 Color meaning (the system)
-- **Honey / amber = Learning & progress** (the hero). Used most.
-- **Teal = Translate** (supporting). Used only in the Translate section, so the two
-  pillars are told apart at a glance.
+- **Green = learning, progress, success** (the hero). Used most.
+- **Red = live / alert / destructive only**, at most 1–2 elements per screen.
+- **No amber, orange, blue, purple or teal.** Translate is told apart by layout and
+  icon, not by a second hue.
 - **Never use color alone** to show state. Always pair it with an icon + a word
   (✓ Mastered, ↻ Practice again).
-- SDG badges use the official SDG colors: **SDG 4 `#C5192D`**, **SDG 10 `#DD1367`**, with
-  white text. Use the official SDG icons only within the UN's usage guidelines.
-  Otherwise use text badges.
+- SDG badges are text badges in our own tokens (no official SDG colors).
+- No dot-in-pill chips, no side-stripe cards, no gradient text.
 
 ### 2.4 Typography
 
-| Role | English | Bangla | Notes |
-|---|---|---|---|
-| Display (H1–H2, hero, big numbers) | **Fraunces** (variable serif) | **Tiro Bangla** | Personality, warmth |
-| Body / UI | **Plus Jakarta Sans** | **Hind Siliguri** | Very legible, friendly |
-| Numbers in dashboard | Plus Jakarta Sans, `tabular-nums` | Bangla digits when locale = bn (১২৩) | |
+**Inter only** (`next/font/google`, weights 400–800, latin, `display: swap`,
+`--font-inter`). Bangla glyphs fall back to **Hind Siliguri** (bengali subset only),
+because Inter has no Bengali script.
 
-Type scale (fluid, using `clamp`). Bangla needs **~1.1× size and taller line-height**
-because the script has deeper vertical marks.
-
-| Token | Size (mobile → desktop) | Line height (EN / BN) | Weight |
+| Role | Weight | Tracking | Line height |
 |---|---|---|---|
-| `display-xl` | 44 → 80 px | 1.05 / 1.25 | 600 |
-| `display-lg` | 36 → 56 px | 1.1 / 1.3 | 600 |
-| `h1` | 30 → 40 px | 1.2 / 1.4 | 600 |
-| `h2` | 24 → 30 px | 1.25 / 1.45 | 600 |
-| `h3` | 20 → 22 px | 1.3 / 1.5 | 600 |
-| `body-lg` | 18 px | 1.6 / 1.8 | 400 |
-| `body` | 16 px (never smaller for main text) | 1.6 / 1.8 | 400 |
-| `small` | 14 px (labels only) | 1.5 / 1.7 | 500 |
+| Headings (h1–h4, display) | 700–800 | -0.02em | 1.1 |
+| Body | 500 (400 for long paragraphs) | 0 | 1.45 |
+| Labels, buttons | 600–700 | 0 | — |
+| KPIs / big numbers | 800 + `tabular-nums` | — | — |
+
+Sentence case everywhere. No ALL-CAPS. No em dashes in UI copy.
+Bangla (`html[data-locale="bn"]`) keeps tracking 0 and taller line heights
+(headings 1.35) because the script has deep vertical marks.
+
+| Token | Size (mobile → desktop) |
+|---|---|
+| `display-xl` | 44 → 80 px |
+| `display-lg` | 36 → 56 px |
+| `h1` | 30 → 40 px |
+| `h2` | 24 → 30 px |
+| `h3` | 20 → 22 px |
+| `body-lg` | 18 px |
+| `body` | 16 px (never smaller for main text) |
+| `small` | 14 px (labels only) |
 
 The user can raise text size in Settings (100% / 115% / 130%). Everything uses `rem`.
 
-### 2.5 Spacing, radius, shadow, layout
+### 2.5 Spacing, radius, layout
 
 - **Spacing:** 4 px base → `4, 8, 12, 16, 24, 32, 48, 64, 96, 128`. Be generous.
-- **Radius:** `sm 10px` (chips), `md 14px` (inputs, buttons), `lg 20px` (cards),
-  `xl 28px` (hero panels, camera frame), `full` (pills, avatars).
-- **Shadow (warm-tinted, never grey):**
-  - `shadow-sm: 0 1px 2px rgb(120 72 0 / 0.06)`
-  - `shadow-md: 0 8px 24px -6px rgb(120 72 0 / 0.12)`
-  - `shadow-glow: 0 0 0 6px rgb(245 165 36 / 0.18)` (hover/active on honey items)
+- **Radius:** buttons `14px` (`rounded-md`), cards `20–26px` (`rounded-lg` / `rounded-xl`),
+  chips and inputs `12–16px`, tags `8–10px` (`rounded-sm`), icon tiles `~27%`.
+- **Icon tiles:** one solid `bg-primary` hero tile per screen; the rest are ghost tiles
+  (`bg-primary-soft`, 1.5px `primary/50` border, `text-primary-text` icon).
 - **Breakpoints:** `sm 640`, `md 768`, `lg 1024`, `xl 1280`, `2xl 1536`.
 - **Containers:** marketing max-width `1200px`. App content max-width `1320px`.
 - **Grid:** 4 columns mobile, 8 tablet, 12 desktop. Gutter 16 / 24 / 32 px.
@@ -145,6 +155,14 @@ The user can raise text size in Settings (100% / 115% / 130%). Everything uses `
 - Custom hand/sign icons are SVGs in the same stroke style.
 - Every icon-only button has a visible tooltip **and** an `aria-label`.
 
+### 2.7 Open contrast issues (owner to decide)
+| Pair | Light | Dark | Rule |
+|---|---|---|---|
+| `subtle-foreground` as text | 3.13 on bg, 3.48 on surface | 4.08 on bg, 3.35 on surface | 4.5:1, so decorative/disabled only |
+| `border-strong` vs surface | 1.63 | 2.21 | 3:1 for input borders |
+| `warning` on page bg | 4.22 (4.69 on surface) | passes | 4.5:1 |
+| white on `accent` | passes | 4.20 | 4.5:1 |
+| `accent` as text | passes | 3.72 on surface | 4.5:1 |
 ---
 
 ## 3. Accessibility rules (non-negotiable)
@@ -153,7 +171,7 @@ The user can raise text size in Settings (100% / 115% / 130%). Everything uses `
 |---|---|
 | Contrast | Text ≥ 4.5:1, large text and UI parts ≥ 3:1 (tokens above already pass). |
 | Tap targets | **Min 44×44 px** (48 on mobile nav). 8 px gap between targets. |
-| Focus | Visible ring on everything: `outline: 3px solid var(--amber-text); outline-offset: 3px`. Never `outline: none` without a replacement. |
+| Focus | Visible ring on everything: `outline: 2px solid var(--ring); outline-offset: 2px`. Never `outline: none` without a replacement. |
 | Keyboard | Full app usable by keyboard. Skip-to-content link. `⌘K / Ctrl K` opens search. Esc closes dialogs. |
 | Audio | Nothing important is audio-only. TTS output always shows a big text card. |
 | Video | Sign videos: muted, looping, with play/pause, **0.5× / 0.75× / 1× speed**, and a mirror toggle (for left-handed learners). |
@@ -182,7 +200,7 @@ The user can raise text size in Settings (100% / 115% / 130%). Everything uses `
 |---|---|---|
 | `dur-fast` | 150 ms | Hover, press, toggles |
 | `dur-base` | 250 ms | Cards, dropdowns, tabs |
-| `dur-slow` | 450 ms | Page transitions, modals |
+| `dur-slow` | 400 ms | Page transitions, modals |
 | `dur-story` | scroll-linked | GSAP scrub sections |
 | `ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` | Most entrances |
 | `ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` | Moves |
@@ -190,11 +208,11 @@ The user can raise text size in Settings (100% / 115% / 130%). Everything uses `
 | `stagger` | 60 ms | Lists and card grids |
 
 ### 4.3 Standard interactions
-- **Card hover:** lift `y: -4px`, `shadow-md`, the border warms to honey 40%, and the
+- **Card hover:** lift `y: -4px`, background moves to `surface-hover`, and the
   icon rotates 4°. Press: `scale 0.98`.
-- **Primary button:** a honey fill with a soft glow that follows the cursor (desktop
+- **Primary button:** a solid `primary` fill that darkens to `primary-hover` (desktop
   only), and `scale 0.97` on press.
-- **Scroll reveal (default):** fade + `y: 24px → 0`, staggered 60 ms, triggers at 80% of
+- **Scroll reveal (default):** rise + fade, `y: 16px → 0` over 400 ms ease-out, staggered 60 ms, triggers at 80% of
   the viewport, **plays once**.
 - **Progress rings / confidence meter:** animate from 0 to the value over 900 ms when
   they come into view.
@@ -236,7 +254,7 @@ Mobile: hamburger → full-screen sheet with large links.
 │ ⌂ Home    │                                                    │
 │ 📖 Learn  │               page content                         │
 │ ✋ Practice│                                                    │
-│ 💬 Translate (teal)                                            │
+│ 💬 Translate                                                   │
 │ 📈 Progress│                                                   │
 │ ───────── │                                                    │
 │ 👩‍🏫 Teacher│                                                   │
@@ -269,17 +287,17 @@ Sections in order. Each one answers a judging question.
 
 | # | Section | Content | Motion |
 |---|---|---|---|
-| 1 | **Hero** | H1: *"Learn Bangla Sign Language — with an AI coach that watches and helps."* Sub: "Practice any time. Get instant feedback. Then use it to talk with anyone." CTAs: **Start learning free** (honey) · *For schools & NGOs* (outline). Visual: a large looping clip of a team member signing inside a rounded "camera frame", with a floating card "Accuracy 92% ✓" and a small teal chip "Translate → 'Thank you'". | Headline words reveal (SplitText), glow pulses slowly behind the video, floating cards drift gently. |
+| 1 | **Hero** | H1: *"Learn Bangla Sign Language — with an AI coach that watches and helps."* Sub: "Practice any time. Get instant feedback. Then use it to talk with anyone." CTAs: **Start learning free** (primary) · *For schools & NGOs* (outline). Visual: a large looping clip of a team member signing inside a rounded "camera frame", with a floating card "Accuracy 92% ✓" and a small chip "Translate → 'Thank you'". | Headline words reveal (SplitText), glow pulses slowly behind the video, floating cards drift gently. |
 | 2 | **The problem** | Big stat counters: **1.7M+** profoundly deaf Bangladeshis · **~7** schools teach BdSL. Then one line: *"They can communicate. The people around them just never learned how."* | Pinned section. The counters count up, then the background goes from grey (silence) to warm (light). Scrubbed. |
 | 3 | **Why learning is broken** | 3 cards: *No teachers nearby* · *YouTube can't correct you* · *A small finger change flips the meaning* | Cards stagger in. |
-| 4 | **How it works** (Learn → Practice → Translate) | 3 steps with screenshots of our own mockup. Step 1 Learn (video + steps). Step 2 Practice (camera + AI score) ← biggest. Step 3 Translate (supporting, teal). | Horizontal scroll pinned on desktop (GSAP). Vertical stack on mobile. |
+| 4 | **How it works** (Learn → Practice → Translate) | 3 steps with screenshots of our own mockup. Step 1 Learn (video + steps). Step 2 Practice (camera + AI score) ← biggest. Step 3 Translate (supporting, smaller). | Horizontal scroll pinned on desktop (GSAP). Vertical stack on mobile. |
 | 5 | **Who it's for** | Role cards: Families · Teachers · Employers & coworkers · Students · Deaf & non-verbal users (Translate). Each has a one-line benefit. | Hover lift. |
 | 6 | **For institutions (teaser)** | "Schools, universities and NGOs: track every learner from one dashboard." Mini teacher-dashboard preview + **See institution plans →** | Dashboard preview tilts slightly with scroll. |
 | 7 | **Pricing preview** | 3 plan cards (see 6.3) + "Sponsor a learner" strip. | Stagger. |
 | 8 | **Impact & SDGs** | SDG 4 · Target 4.5 and SDG 10 · Target 10.2 badges, each with a one-line reason. Indicators we will track (learners, signs mastered, accuracy gain, institutions). | Badges flip in. |
 | 9 | **Built to be real** (feasibility) | Plain-language pipeline: Camera → hand & body landmarks → time-series model → word + confidence. "Trained on public BdSL datasets (BdSLW60, BdSLW401) + our own recordings." Honest note: *"Starts with a defined vocabulary and grows to sentences."* | A line draws through the pipeline steps on scroll. |
 | 10 | **Team** | Photos, names, roles. | Fade. |
-| 11 | **Final CTA** | "Break the silence — one sign at a time." **Start learning free** | Honey glow spreads out from the center. |
+| 11 | **Final CTA** | "Break the silence — one sign at a time." **Start learning free** | A soft green glow spreads out from the center. |
 | 12 | **Footer** | Links, GitHub repo, MIT license, Aethermind 2026 mention, EN/বাং. | — |
 
 ### 6.2 For Institutions `/institutions` (the business model — 20%)
@@ -337,7 +355,7 @@ Motion: steps slide horizontally (`AnimatePresence`). Skip link on every step.
 ┌──────────────────────────────────────────┬───────────────────────┐
 │ Good afternoon, Rina 👋  (greeting card) │  Daily goal ring       │
 │ "Continue: Family · Mother (মা)"          │  7/10 min · 🔥 7 days  │
-│ [▶ Continue lesson]  (big honey card)    │                        │
+│ [▶ Continue lesson]  (big primary card)    │                        │
 ├──────────────────────────┬───────────────┴───────────────────────┤
 │ Practice today (3 signs) │ Sign of the day (video card)          │
 │ due for review (spaced)  │                                       │
@@ -346,7 +364,7 @@ Motion: steps slide horizontally (`AnimatePresence`). Skip link on every step.
 ├──────────────────────────────────────────────────────────────────┤
 │ Explore categories (carousel of category cards)                   │
 ├──────────────────────────────────────────────────────────────────┤
-│ Translate shortcut (small teal card: "Ready to use what you know?")│
+│ Translate shortcut (small card: "Ready to use what you know?")│
 └──────────────────────────────────────────────────────────────────┘
 ```
 - **Mobile:** a single column in the same priority order. Categories become a swipe
@@ -386,7 +404,7 @@ Motion: steps slide horizontally (`AnimatePresence`). Skip link on every step.
 
 ```
 ┌──────────────────────────────────────┬───────────────────────┐
-│  CAMERA AREA  [Demo — simulated]      │ Target: Thank you      │
+│  CAMERA AREA  [Demo: simulated]      │ Target: Thank you      │
 │  ┌ framing guide: head + chest box ┐  │ (small reference loop) │
 │  │   "Step back a little" hints    │  │                        │
 │  └─────────────────────────────────┘  │ Confidence meter       │
@@ -401,7 +419,7 @@ Motion: steps slide horizontally (`AnimatePresence`). Skip link on every step.
   (see techspec §7):
   - `webcam`: the user's real camera (permission prompt, mirrored) with a framing overlay.
   - `video`: a pre-recorded attempt clip of a team member.
-  Both show the **"Demo — simulated feedback"** tag at all times.
+  Both show the **"Demo: simulated feedback"** tag at all times.
 - Scripted results: attempt 1 → 62% (tip), attempt 2 → 75% (tip), attempt 3+ → 88%
   passed (confetti). This shows *learning over time*, which is the story we want.
 - Feedback is always **text + icon + color**, never color alone.
@@ -412,10 +430,10 @@ Motion: steps slide horizontally (`AnimatePresence`). Skip link on every step.
 "Due for review" (spaced repetition list), "Quick 5-sign drill", "Weak signs" (lowest
 accuracy), and practice streak.
 
-### 6.12 Translate `/app/translate` (supporting — teal accent)
+### 6.12 Translate `/app/translate` (supporting, same green palette)
 - Top banner: *"Recognizes signs from your lesson vocabulary (60 words). Sentence
   translation is coming."*
-- Camera area (same component as Practice, teal frame) → **result card**: big word in
+- Camera area (same component as Practice) → **result card**: big word in
   EN + BN, confidence %, **🔊 Speak** (browser speech synthesis is fine; the text is
   always shown), copy button.
 - A running transcript of the recognized words, as large chips.
@@ -454,7 +472,7 @@ Plan comparison + **"Get it free through your school/NGO"**: enter a school code
 | Group | Components |
 |---|---|
 | **Layout** | `MarketingNav`, `Footer`, `AppSidebar`, `AppTopbar`, `MobileTabBar`, `MoreSheet`, `PageHeader`, `Section` |
-| **Primitives** (shadcn/Radix) | `Button` (primary/secondary/ghost/outline/teal), `Card`, `Badge`, `Chip`, `Tabs`, `Dialog`, `Sheet`, `Tooltip`, `Accordion`, `Switch`, `Select`, `Input`, `Progress`, `Avatar`, `Toast` (sonner), `Skeleton` |
+| **Primitives** (shadcn/Radix) | `Button` (primary/secondary/ghost/outline/destructive), `Card`, `Badge`, `Chip`, `Tabs`, `Dialog`, `Sheet`, `Tooltip`, `Accordion`, `Switch`, `Select`, `Input`, `Progress`, `Avatar`, `Toast` (sonner), `Skeleton` |
 | **Learning** | `CategoryCard`, `LessonRow`, `SignVideoPlayer` (speed, mirror, view tabs, cue points), `StepList`, `TipCallout`, `LockBadge` |
 | **AI / camera** | `CameraStage` (webcam/video mode, framing overlay, countdown), `ConfidenceMeter`, `FeedbackList`, `AttemptTimeline`, `SimulatedTag`, `ResultCard` (translate) |
 | **Progress** | `ProgressRing`, `StreakChip`, `StreakHeatmap`, `KpiTile`, `AccuracyChart`, `CertificateCard` |
@@ -508,7 +526,7 @@ Mother, Father, Brother, Sister, Friend · Water, Rice, Eat · Teacher, Book, Do
 - [ ] Business model visible in 4 places: landing pricing preview, `/institutions`,
       `/pricing`, and in-app (Premium lock, Teacher view, sponsor badge).
 - [ ] SDG 4.5 + 10.2 visible on landing and `/impact`.
-- [ ] Every mocked AI output shows the "Demo — simulated" tag.
+- [ ] Every mocked AI output shows the "Demo: simulated" tag.
 - [ ] EN ⇄ BN works on every page, with no English left behind in BN mode.
 - [ ] Light + dark both pass contrast. Reduce-motion mode is tested.
 - [ ] Works at 360 px, 768 px, 1280 px, 1536 px widths.

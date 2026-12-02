@@ -442,29 +442,28 @@ the text card is always visible, so nothing is lost. This is a browser API, not 
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --color-bg: #FFFBF5;  --color-surface: #FFFFFF;  --color-surface-2: #FFF3E0;
-  --color-ink: #1F1A14; --color-ink-muted: #5C5247;
-  --color-border: #E7D9C4; --color-border-strong: #9C8A72;
-  --color-honey: #F5A524; --color-on-honey: #1F1A14; --color-amber-text: #B45309;
-  --color-teal: #0F766E; --color-success: #15803D; --color-danger: #B91C1C;
-  --radius-lg: 20px; --radius-xl: 28px;
-  --font-display: var(--font-fraunces), var(--font-tiro-bangla), serif;
-  --font-sans: var(--font-jakarta), var(--font-hind-siliguri), system-ui, sans-serif;
+/* Raw values (full table in design.md §2.1). Light on :root, dark on .dark. */
+:root { --background: #F4F3EC; --surface: #FFFFFF; --foreground: #0B1F17;
+        --primary: #1A8456; --primary-text: #17784F; --accent: #C8202C; --ring: #1A8456; /* … */ }
+.dark { --background: #06120D; --surface: #0E281E; --foreground: #F2F0E8;
+        --primary: #2FB27A; --primary-text: #5FD39F; --accent: #E8343F; --ring: #5FD39F; /* … */ }
+
+/* Map every token to a Tailwind utility. Components never use hex. */
+@theme inline {
+  --color-background: var(--background); --color-surface: var(--surface);
+  --color-foreground: var(--foreground); --color-primary: var(--primary);
+  --color-primary-text: var(--primary-text); --color-accent: var(--accent); /* … */
+  --shadow-card: var(--elevation-card);
+  --font-sans: var(--font-inter), var(--font-hind-siliguri), system-ui, sans-serif;
 }
-.dark {
-  --color-bg: #14110D; --color-surface: #1E1914; --color-surface-2: #2A231B;
-  --color-ink: #F7EFE3; --color-ink-muted: #B8AA98;
-  --color-border: #3A3128; --color-border-strong: #7A6B59;
-  --color-honey: #FBBF4C; --color-on-honey: #14110D; --color-amber-text: #FBBF4C;
-  --color-teal: #2DD4BF; --color-success: #4ADE80; --color-danger: #F87171;
-}
-html[data-locale="bn"] { --font-sans: var(--font-hind-siliguri), var(--font-jakarta), sans-serif; }
 html { font-size: calc(100% * var(--text-scale, 1)); }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 ```
-- Fonts come from `next/font/google`: Fraunces (latin), Plus Jakarta Sans (latin), Tiro
-  Bangla (bengali), Hind Siliguri (bengali + latin). All `display: 'swap'`, as CSS variables.
-- The high-contrast setting adds `.hc` to `<html>`: muted text → ink, and borders →
+- Fonts come from `next/font/google`: **Inter** (latin, 400–800, `--font-inter`) and
+  **Hind Siliguri** (bengali subset only, as the glyph fallback Inter lacks). Both
+  `display: 'swap'`.
+- Theme: next-themes with `attribute="class"`, `defaultTheme="system"`, `enableSystem`.
+- The high-contrast setting adds `.hc` to `<html>`: muted text → foreground, and borders →
   border-strong.
 
 ---

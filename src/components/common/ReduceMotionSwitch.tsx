@@ -25,17 +25,18 @@ export function ReduceMotionSwitch({ className }: { className?: string }) {
         aria-checked={checked}
         aria-describedby={hintId}
         onClick={() => setReduceMotion(!checked)}
-        className="group inline-flex min-h-11 w-fit items-center gap-3 rounded-md border border-border-strong bg-surface px-4 font-medium text-ink transition-colors hover:bg-surface-2"
+        className="group inline-flex min-h-11 w-fit items-center gap-3 rounded-md border border-border bg-surface px-4 font-semibold text-foreground transition-colors hover:bg-surface-hover"
       >
+        {/* Off track uses subtle-foreground: it passes 3:1 as a UI part on surface. */}
         <span
           aria-hidden="true"
-          className="relative inline-flex h-6 w-10 shrink-0 items-center rounded-full bg-border-strong p-0.5 transition-colors group-aria-checked:bg-honey"
+          className="relative inline-flex h-6 w-10 shrink-0 items-center rounded-full bg-subtle-foreground p-0.5 transition-colors group-aria-checked:bg-primary"
         >
           <span className="size-5 rounded-full bg-surface shadow-sm transition-transform group-aria-checked:translate-x-4" />
         </span>
         {t('label')}
       </button>
-      <p id={hintId} className="text-small text-ink-muted">
+      <p id={hintId} className="text-small text-muted-foreground">
         {osReduce ? t('systemOn') : t('systemOff')}
       </p>
     </div>

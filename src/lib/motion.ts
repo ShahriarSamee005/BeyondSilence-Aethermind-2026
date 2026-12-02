@@ -5,8 +5,11 @@
 export const duration = {
   fast: 0.15, // hover, press, toggles
   base: 0.25, // cards, dropdowns, tabs
-  slow: 0.45, // page transitions, modals
+  slow: 0.4, // page transitions, modals, entrances (brand: 200–400 ms rise + fade)
 } as const;
+
+/** Standard entrance: rise slightly + fade in. */
+export const entrance = { y: 16, duration: 0.4 } as const;
 
 /** Cubic-bezier easings as tuples (Motion) — same curves as the CSS `--ease-*` tokens. */
 export const ease = {

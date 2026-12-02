@@ -21,16 +21,22 @@ export default function NotFound() {
         <main className="mx-auto grid min-h-dvh max-w-3xl content-center gap-10 p-6">
           <BrandMark />
           <section className="flex flex-col gap-3">
-            <h1 className="text-h1">{en.common.notFound.title}</h1>
-            <p className="text-ink-muted">{en.common.notFound.body}</p>
-            <Link href="/en/" className="w-fit text-amber-text underline underline-offset-4">
+            <h1 className="text-h1 font-extrabold">{en.common.notFound.title}</h1>
+            <p className="text-muted-foreground">{en.common.notFound.body}</p>
+            <Link
+              href="/en/"
+              className="w-fit font-semibold text-primary-text underline underline-offset-4"
+            >
               {en.common.notFound.home}
             </Link>
           </section>
           <section lang="bn" className="flex flex-col gap-3">
-            <h2 className="text-h1">{bn.common.notFound.title}</h2>
-            <p className="text-ink-muted">{bn.common.notFound.body}</p>
-            <Link href="/bn/" className="w-fit text-amber-text underline underline-offset-4">
+            <h2 className="text-h1 font-extrabold">{bn.common.notFound.title}</h2>
+            <p className="text-muted-foreground">{bn.common.notFound.body}</p>
+            <Link
+              href="/bn/"
+              className="w-fit font-semibold text-primary-text underline underline-offset-4"
+            >
               {bn.common.notFound.home}
             </Link>
           </section>

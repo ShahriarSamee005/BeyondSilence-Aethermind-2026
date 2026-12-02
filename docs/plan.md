@@ -42,7 +42,7 @@ dashboard and fully responsive mobile, in **English + Bangla**. It has two parts
    (simulated AI score), Translate (simulated), Progress, Teacher view, Settings, Premium.
 
 **What we are NOT building in Round 1:** any backend, database, login, or AI/ML code.
-Every "AI" result is scripted and labeled **"Demo — simulated"**.
+Every "AI" result is scripted and labeled **"Demo: simulated"**.
 
 ### Round 1 deliverables (all must be public links)
 | # | Deliverable | Owner | Depends on this plan? |
@@ -69,10 +69,10 @@ Every "AI" result is scripted and labeled **"Demo — simulated"**.
 
 ### Non-negotiable rules (check at every gate)
 - **R1 Learn first.** Learn → Practice → Translate, in that order, everywhere. Translate
-  is visibly secondary (smaller, teal, last).
+  is visibly secondary (smaller, last).
 - **R2 Static only.** No server code, no ML packages, no model files. `npm run build`
   must produce `out/`.
-- **R3 Honest.** Every AI output shows the "Demo — simulated" tag. No claims of "any
+- **R3 Honest.** Every AI output shows the "Demo: simulated" tag. No claims of "any
   sign" or "full sentences". Projections are labeled "Pilot targets" or "Illustrative".
 - **R4 Accessible.** Visual-first, contrast passes, keyboard works, reduce-motion works.
 - **R5 Bilingual.** No English text left on a Bangla page.
@@ -108,11 +108,11 @@ only under these rules. Every external file must be logged in **`docs/ASSETS.md`
 | Type | Allowed sources | Notes |
 |---|---|---|
 | Photos | Unsplash, Pexels, Pixabay (their free licenses), **the team's own photos** | Prefer our own photos wherever possible. Credit anyway. |
-| Illustrations | unDraw, Open Peeps, Humaaans, Storyset, or other free-license sets | Recolor to our honey/teal palette where the license allows. |
+| Illustrations | unDraw, Open Peeps, Humaaans, Storyset, or other free-license sets | Recolor to our green palette where the license allows. |
 | Icons | lucide-react (already a dependency), custom SVGs we draw | Keep one stroke style. |
 | SDG icons | Official UN SDG icons (sdgs.un.org) | Follow the UN usage guidelines: don't change the icon, informational use only, never imply UN endorsement. |
 | Fonts | Google Fonts via `next/font` | Already in techspec. |
-| Our logo | **We design it ourselves** (SVG, honey hand + light motif) | Keep it consistent with the existing Beyond Silence branding if a logo exists. |
+| Our logo | **We design it ourselves** (SVG, hand motif on `brand-logo` green) | Keep it consistent with the existing Beyond Silence branding if a logo exists. |
 
 ### 4.2 Not allowed
 - ❌ Images from Google Images, Pinterest, news sites, or anywhere without a clear free license.
@@ -171,7 +171,7 @@ P2 and P3 can run **in parallel** (different owners) once P1 passes.
 - [ ] `next.config.ts`: `output: 'export'`, `images.unoptimized`, `trailingSlash`, next-intl plugin (techspec §4.1).
 - [ ] Folder structure exactly as in techspec §3. Copy `context.md`, `design.md`, `techspec.md`, `plan.md` into `docs/`. Create an empty `docs/ASSETS.md` with the table header.
 - [ ] Design tokens in `styles/globals.css` (techspec §10), light + dark + high-contrast class.
-- [ ] Fonts via `next/font`: Fraunces, Plus Jakarta Sans, Tiro Bangla, Hind Siliguri.
+- [ ] Fonts via `next/font`: Inter (400–800), with Hind Siliguri as the Bengali glyph fallback.
 - [ ] next-intl static setup: `[locale]` layout, `generateStaticParams` (en, bn), `messages/en.json` + `bn.json`, root `/` client redirect, `LanguageToggle`.
 - [ ] Providers: next-themes, MotionConfig (reduce motion), Lenis ↔ GSAP sync (techspec §8.3), sonner.
 - [ ] `lib/gsap.ts`, `lib/motion.ts` (tokens), `lib/config.ts` (flags).
@@ -197,7 +197,7 @@ P2 and P3 can run **in parallel** (different owners) once P1 passes.
 **Goal:** every shared component and both layouts are ready, so pages are just assembly.
 
 **Tasks**
-- [ ] shadcn primitives restyled with our tokens: Button (primary/secondary/ghost/outline/teal), Card, Badge, Chip, Tabs, Dialog, Sheet, Tooltip, Accordion, Switch, Select, Input, Progress, Avatar, Skeleton.
+- [ ] shadcn primitives restyled with our tokens: Button (primary/secondary/ghost/outline/destructive), Card, Badge, Chip, Tabs, Dialog, Sheet, Tooltip, Accordion, Switch, Select, Input, Progress, Avatar, Skeleton.
 - [ ] Global focus ring, `SkipLink`, 44 px minimum tap targets.
 - [ ] Motion building blocks: `Reveal`, `Stagger`, `PageTransition`, `CountUp`.
 - [ ] Shared components: `SimulatedTag`, `SdgBadge`, `ProgressRing`, `ConfidenceMeter`, `KpiTile`, `StreakChip`, `ThemeToggle`, `DemoRoleSwitch`.
@@ -262,7 +262,7 @@ P2 and P3 can run **in parallel** (different owners) once P1 passes.
 - [ ] Lesson detail: `SignVideoPlayer` (speed, mirror, front/side, cue-point step highlight), steps, mistake, tip, "Practice this sign" CTA, next lesson. Sticky video + CTA on mobile.
 - [ ] Practice hub (due for review, quick drill, weak signs).
 - [ ] Practice session: `CameraStage` (`video` mode working; `webcam` mode behind the flag with a permission-denied fallback), countdown, scripted results 62 → 75 → 88 ✓, feedback list, attempt timeline, confetti on pass, progress store update.
-- [ ] Translate: vocabulary banner, teal camera stage, result card (EN+BN, confidence, Speak with no-voice fallback, copy), transcript chips, history, "Practice this sign" link.
+- [ ] Translate: vocabulary banner, camera stage, result card (EN+BN, confidence, Speak with no-voice fallback, copy), transcript chips, history, "Practice this sign" link.
 - [ ] Progress: KPI tiles, accuracy line chart, streak heatmap, category rings, certificates (1 earned, 1 locked).
 - [ ] Command menu searches signs and lessons in EN + BN.
 
@@ -270,7 +270,7 @@ P2 and P3 can run **in parallel** (different owners) once P1 passes.
 - [ ] **Golden path click-through** (do it in EN, then BN):
       onboarding → dashboard → Learn → Daily Use → "Thank you" lesson → Practice → 3 attempts → pass + confetti → Progress shows the sign as **mastered** and the KPIs changed → Translate → "Practice this sign" link works.
 - [ ] Settings → Reset demo brings back the seeded state.
-- [ ] **R3:** the "Demo — simulated" tag is visible on every Practice and Translate result, on mobile too.
+- [ ] **R3:** the "Demo: simulated" tag is visible on every Practice and Translate result, on mobile too.
 - [ ] Feedback always uses icon + text + color (never color alone).
 - [ ] Keyboard-only run of the golden path works.
 - [ ] Tested on a **real phone** (Chrome Android or iOS Safari): video plays inline, bottom sheet works, no horizontal scroll.

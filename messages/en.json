@@ -30,7 +30,7 @@
   },
   "p0": {
     "meta": {
-      "title": "Beyond Silence — Learn Bangla Sign Language",
+      "title": "Beyond Silence | Learn Bangla Sign Language",
       "description": "Learn and practice Bangla Sign Language with step-by-step lessons and simulated practice feedback."
     },
     "hero": {
@@ -44,25 +44,30 @@
     },
     "type": {
       "title": "Type and color",
-      "display": "Display font for headings",
-      "body": "Body font for reading. Short sentences, friendly words, and plenty of space."
+      "display": "Inter for every heading",
+      "body": "Inter for reading too. Short sentences, friendly words, and plenty of space."
     },
     "tokens": {
       "title": "Color tokens",
-      "body": "Honey means learning and progress. Teal is only for Translate.",
-      "bg": "Page background",
-      "surface": "Cards and panels",
-      "surface2": "Tinted highlights",
-      "ink": "Main text",
-      "inkMuted": "Secondary text",
-      "border": "Decorative dividers",
-      "borderStrong": "Input borders",
-      "honey": "Primary fills",
-      "onHoney": "Text on honey",
-      "amberText": "Links and focus ring",
-      "teal": "Translate accent",
-      "success": "Passed, mastered",
-      "danger": "Errors"
+      "body": "Green leads. Red is a small accent for live and alert moments.",
+      "background": "Page background",
+      "background2": "Sidebar and top bar",
+      "background3": "Inputs and table headers",
+      "surface": "Cards and dialogs",
+      "surfaceHover": "Hovered card or row",
+      "border": "Hairlines and dividers",
+      "borderStrong": "Strong outlines",
+      "foreground": "Main text",
+      "mutedForeground": "Secondary text",
+      "subtleForeground": "Disabled only",
+      "primary": "Main buttons and progress",
+      "primaryHover": "Primary hover",
+      "primaryText": "Green links and icons",
+      "primarySoft": "Selected and success fills",
+      "accent": "Live, alerts, delete",
+      "accentSoft": "Error fills",
+      "warning": "Almost right (60 to 84%)",
+      "brandLogo": "Behind the logo only"
     },
     "scroll": {
       "title": "Smooth scroll and scroll reveal",
@@ -88,10 +93,10 @@
     },
     "app": {
       "meta": {
-        "title": "App dashboard — Beyond Silence",
+        "title": "App dashboard | Beyond Silence",
         "description": "The Beyond Silence learner dashboard (placeholder)."
       },
-      "title": "App dashboard — coming in P3",
+      "title": "App dashboard: coming in P3",
       "body": "This placeholder reads the demo learner's progress from the saved store.",
       "learner": "Demo learner: Rina",
       "streak": "{days}-day streak",

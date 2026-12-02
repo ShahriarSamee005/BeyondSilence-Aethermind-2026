@@ -28,7 +28,7 @@ interface SettingsActions {
 }
 
 export const defaultSettings: SettingsState = {
-  theme: 'light',
+  theme: 'system',
   textScale: 1,
   reduceMotion: false,
   highContrast: false,

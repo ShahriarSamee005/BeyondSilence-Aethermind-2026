@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
-import { gsapEase, stagger } from '@/lib/motion';
+import { entrance, gsapEase, stagger } from '@/lib/motion';
 import { useReduceMotion } from '@/stores/useReduceMotion';
 
 /**
@@ -21,8 +21,8 @@ export function ScrollRevealDemo({ children }: { children: ReactNode }) {
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.from('[data-reveal]', {
           autoAlpha: 0,
-          y: 24,
-          duration: 0.6,
+          y: entrance.y,
+          duration: entrance.duration,
           ease: gsapEase.out,
           stagger,
           scrollTrigger: { trigger: scope.current, start: 'top 80%', once: true },

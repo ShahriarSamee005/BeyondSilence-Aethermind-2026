@@ -6,6 +6,7 @@ import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
 import { useSettings } from '@/stores/settings';
 import { useHydrated } from '@/stores/useHydrated';
+import { controlClass } from './control-styles';
 
 /** Dark mode on/off. next-themes applies the class; the settings store mirrors the choice. */
 export function ThemeToggle({ className }: { className?: string }) {
@@ -26,10 +27,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       type="button"
       onClick={toggle}
       aria-pressed={isDark}
-      className={cn(
-        'inline-flex min-h-11 items-center gap-2 rounded-md border border-border-strong bg-surface px-4 font-medium text-ink transition-colors hover:bg-surface-2 aria-pressed:bg-surface-2',
-        className,
-      )}
+      className={cn(controlClass, className)}
     >
       <Moon aria-hidden="true" className="size-5" strokeWidth={1.75} />
       {t('darkMode')}

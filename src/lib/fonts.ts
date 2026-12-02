@@ -1,39 +1,24 @@
-import { Fraunces, Hind_Siliguri, Plus_Jakarta_Sans, Tiro_Bangla } from 'next/font/google';
+import { Hind_Siliguri, Inter } from 'next/font/google';
 
-/** Display serif (EN). Variable font. */
-export const fraunces = Fraunces({
+/** The one brand font: Inter. */
+export const inter = Inter({
+  weight: ['400', '500', '600', '700', '800'],
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-fraunces',
+  variable: '--font-inter',
 });
 
-/** Body / UI sans (EN). Variable font. */
-export const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-jakarta',
-});
-
-/** Display (BN). */
-export const tiroBangla = Tiro_Bangla({
-  weight: '400',
-  subsets: ['bengali', 'latin'],
-  display: 'swap',
-  variable: '--font-tiro-bangla',
-});
-
-/** Body / UI (BN). */
+/**
+ * Inter has no Bengali glyphs. Hind Siliguri is loaded with the Bengali subset
+ * ONLY, so it is used for Bangla characters and nothing else (Latin text is
+ * always Inter). Without it, Bangla would fall back to whatever the device has.
+ */
 export const hindSiliguri = Hind_Siliguri({
   weight: ['400', '500', '600', '700'],
-  subsets: ['bengali', 'latin'],
+  subsets: ['bengali'],
   display: 'swap',
   variable: '--font-hind-siliguri',
 });
 
 /** All font CSS variables, applied as classes on <html>. */
-export const fontVariables = [
-  fraunces.variable,
-  jakarta.variable,
-  tiroBangla.variable,
-  hindSiliguri.variable,
-].join(' ');
+export const fontVariables = [inter.variable, hindSiliguri.variable].join(' ');
