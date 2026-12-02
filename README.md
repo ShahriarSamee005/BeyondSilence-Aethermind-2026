@@ -112,7 +112,12 @@ docs/                         design, tech spec, build plan, asset log
 
 ## Team
 
-_Add each member's name and role before submitting._
+| Name                      | Role                                  |
+| ------------------------- | ------------------------------------- |
+| Syed Munim Shahriar Samee | Team lead                             |
+| Arif Hasan                | UI/UX designer and frontend developer |
+| Rifat Ahmed               | Backend developer                     |
+| Jarif Ahmed               | Researcher and QA tester              |
 
 ## License
 

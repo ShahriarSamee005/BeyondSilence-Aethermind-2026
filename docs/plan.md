@@ -283,7 +283,7 @@ P5 or P6:** if P3 finishes late, skip P4 entirely.
 - [x] 8 Impact & SDGs (4.5 + 10.2, indicators)
 - [x] 9 Built to be real (pipeline line-draw, honest vocabulary note)
 - [x] 11 Final CTA · 12 Footer (license, GitHub link via `NEXT_PUBLIC_REPO_URL`, EN/বাং)
-- [ ] 10 Team: built, but hidden until `src/data/team.ts` has the real names, roles and photos.
+- [x] 10 Team: names and roles from `src/data/team.ts` (photos optional, initials shown until then).
 - [x] Page metadata + OG image for `/en` and `/bn` (set `NEXT_PUBLIC_SITE_URL` on Vercel so the image link is absolute)
 - [x] Every image used is logged in `docs/ASSETS.md` (§4)
 
@@ -362,7 +362,7 @@ their material.
       "More" sheet), and remove or redirect those placeholder routes. No "coming soon" pages
       left for judges to find. (Top-bar and footer links now jump to landing sections.)
 - [ ] Swap placeholders for the sign clips + posters that exist (content lead). File sizes ≤ 1.5 MB.
-- [ ] Fill `src/data/team.ts` (names, roles, optional photos) so the Team section shows.
+- [x] Fill `src/data/team.ts` (names, roles, optional photos) so the Team section shows.
 - [x] Remove or hide the `_kit` page. Remove `console.log`s.
 - [ ] Record a **clean screen recording** of the golden path + landing scroll for the video pitch (D2, §0.3).
 - [ ] Take screenshots (desktop + mobile, EN + BN) for the deck (D1).
