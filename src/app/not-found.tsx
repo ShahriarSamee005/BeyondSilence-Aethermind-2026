@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { BrandMark } from '@/components/common/BrandMark';
 import { fontVariables } from '@/lib/fonts';
 import { THEME_INIT_SCRIPT } from '@/lib/theme-script';
@@ -22,16 +23,16 @@ export default function NotFound() {
           <section className="flex flex-col gap-3">
             <h1 className="text-h1">{en.common.notFound.title}</h1>
             <p className="text-ink-muted">{en.common.notFound.body}</p>
-            <a href="/en/" className="w-fit text-amber-text underline underline-offset-4">
+            <Link href="/en/" className="w-fit text-amber-text underline underline-offset-4">
               {en.common.notFound.home}
-            </a>
+            </Link>
           </section>
           <section lang="bn" className="flex flex-col gap-3">
             <h2 className="text-h1">{bn.common.notFound.title}</h2>
             <p className="text-ink-muted">{bn.common.notFound.body}</p>
-            <a href="/bn/" className="w-fit text-amber-text underline underline-offset-4">
+            <Link href="/bn/" className="w-fit text-amber-text underline underline-offset-4">
               {bn.common.notFound.home}
-            </a>
+            </Link>
           </section>
         </main>
       </body>

@@ -24,7 +24,13 @@ function ScrollToTopOnRouteChange() {
   return null;
 }
 
-export function SmoothScroll({ children, enabled }: { children: React.ReactNode; enabled: boolean }) {
+export function SmoothScroll({
+  children,
+  enabled,
+}: {
+  children: React.ReactNode;
+  enabled: boolean;
+}) {
   const lenisRef = useRef<LenisRef>(null);
   useEffect(() => {
     if (!enabled) return;

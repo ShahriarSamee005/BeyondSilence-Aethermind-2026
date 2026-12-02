@@ -31,7 +31,9 @@ for (const locale of LOCALES) {
     const missing = [...keys[other]].filter((key) => !keys[locale].has(key));
     if (missing.length > 0) {
       failed = true;
-      console.error(`\n✗ messages/${locale}.json is missing ${missing.length} key(s) found in ${other}.json:`);
+      console.error(
+        `\n✗ messages/${locale}.json is missing ${missing.length} key(s) found in ${other}.json:`,
+      );
       for (const key of missing) console.error(`  - ${key}`);
     }
   }

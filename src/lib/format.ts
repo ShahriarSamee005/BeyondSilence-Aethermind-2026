@@ -6,7 +6,11 @@ export function intlLocale(locale: Locale | string): string {
 }
 
 /** Locale-aware number: `formatNumber(7, 'bn')` → "৭". */
-export function formatNumber(n: number, locale: Locale | string, options?: Intl.NumberFormatOptions) {
+export function formatNumber(
+  n: number,
+  locale: Locale | string,
+  options?: Intl.NumberFormatOptions,
+) {
   return new Intl.NumberFormat(intlLocale(locale), options).format(n);
 }
 

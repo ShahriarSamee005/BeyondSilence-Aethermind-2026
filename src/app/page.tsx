@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { BrandMark } from '@/components/common/BrandMark';
 import { RootRedirect } from '@/components/common/RootRedirect';
 import { fontVariables } from '@/lib/fonts';
@@ -30,12 +31,16 @@ export default function RootPage() {
             </p>
             <noscript>
               <span className="flex gap-4">
-                <a href="/en/" className="text-amber-text underline underline-offset-4">
+                <Link href="/en/" className="text-amber-text underline underline-offset-4">
                   {en.common.continueInLocale}
-                </a>
-                <a href="/bn/" lang="bn" className="text-amber-text underline underline-offset-4">
+                </Link>
+                <Link
+                  href="/bn/"
+                  lang="bn"
+                  className="text-amber-text underline underline-offset-4"
+                >
                   {bn.common.continueInLocale}
-                </a>
+                </Link>
               </span>
             </noscript>
           </div>

@@ -3,12 +3,7 @@ import { mockInstitutionService } from './mock/institution';
 import { mockLessonService } from './mock/lessons';
 import { mockPracticeService } from './mock/practice';
 import { mockTranslateService } from './mock/translate';
-import type {
-  InstitutionService,
-  LessonService,
-  PracticeService,
-  TranslateService,
-} from './types';
+import type { InstitutionService, LessonService, PracticeService, TranslateService } from './types';
 
 export interface Services {
   lessons: LessonService;

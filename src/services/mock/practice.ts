@@ -13,12 +13,18 @@ const GOOD_HANDSHAPE: FeedbackItem = {
 const FIX_ORIENTATION: FeedbackItem = {
   kind: 'fix',
   part: 'orientation',
-  text: { en: 'Almost there! Turn your palm a little more outward.', bn: 'প্রায় হয়ে গেছে! হাতের তালু আরেকটু বাইরের দিকে ঘোরান।' },
+  text: {
+    en: 'Almost there! Turn your palm a little more outward.',
+    bn: 'প্রায় হয়ে গেছে! হাতের তালু আরেকটু বাইরের দিকে ঘোরান।',
+  },
 };
 const FIX_MOVEMENT: FeedbackItem = {
   kind: 'fix',
   part: 'movement',
-  text: { en: 'Move a little slower so each step is clear.', bn: 'একটু ধীরে করুন, যাতে প্রতিটি ধাপ পরিষ্কার হয়।' },
+  text: {
+    en: 'Move a little slower so each step is clear.',
+    bn: 'একটু ধীরে করুন, যাতে প্রতিটি ধাপ পরিষ্কার হয়।',
+  },
 };
 const GOOD_MOVEMENT: FeedbackItem = {
   kind: 'good',
