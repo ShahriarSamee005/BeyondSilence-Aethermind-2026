@@ -5,8 +5,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "start": "npx serve out",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "i18n:check": "node scripts/i18n-check.mjs",
+    "check": "npm run lint && npm run typecheck && npm run i18n:check && npm run build"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

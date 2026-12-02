@@ -1,7 +1,11 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
 
-const nextConfig: NextConfig = {
-  /* config options here */
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
+
+const config: NextConfig = {
+  output: 'export',
+  images: { unoptimized: true }, // required for static export
+  trailingSlash: true, // safe for any static host
 };
-
-export default nextConfig;
+export default withNextIntl(config);
