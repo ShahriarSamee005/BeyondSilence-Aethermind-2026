@@ -16,7 +16,7 @@
   --surface: #ffffff; /* cards, dialogs, rows, popovers */
   --surface-hover: #f1f4ee; /* hovered / pressed / selected card or row */
   --border: rgba(6, 18, 13, 0.1);
-  --border-strong: rgba(6, 18, 13, 0.22);
+  --border-strong: rgba(6, 18, 13, 0.45); /* 0.45 (not 0.22) so input borders reach 3:1 */
   --foreground: #0b1f17;
   --muted-foreground: #4a6157;
   --subtle-foreground: #7a8e84; /* disabled / decorative only (fails AA as text) */
@@ -28,7 +28,8 @@
   --accent: #c8202c; /* flag red: live dot, alerts, destructive */
   --accent-foreground: #ffffff;
   --accent-soft: rgba(200, 32, 44, 0.1);
-  --warning: #9a6b00; /* only "almost right" (60–84 %) — use on surface, not page bg */
+  --accent-text: #c8202c; /* red used AS text or icon */
+  --warning: #8f6300; /* only "almost right" (60–84 %); #8f6300 passes AA on page bg too */
   --ring: #1a8456;
   --brand-logo: #006b4f; /* only behind the logo */
 
@@ -43,18 +44,19 @@
   --surface: #0e281e;
   --surface-hover: #163a2c;
   --border: rgba(173, 224, 196, 0.16);
-  --border-strong: rgba(173, 224, 196, 0.3);
+  --border-strong: rgba(173, 224, 196, 0.45);
   --foreground: #f2f0e8;
   --muted-foreground: #9db5a8;
-  --subtle-foreground: #5f7a6c;
+  --subtle-foreground: #7f978a; /* lifted from #5f7a6c to pass AA */
   --primary: #2fb27a;
   --primary-hover: #5fd39f;
   --primary-foreground: #06120d;
   --primary-text: #5fd39f;
   --primary-soft: rgba(47, 178, 122, 0.18);
-  --accent: #e8343f;
+  --accent: #d62b36; /* deepened from #e8343f so white text passes AA */
   --accent-foreground: #ffffff;
   --accent-soft: rgba(232, 52, 63, 0.2);
+  --accent-text: #ff6b73; /* red used AS text or icon (accent fails as text in dark) */
   --warning: #e9b949;
   --ring: #5fd39f;
   --brand-logo: #006b4f;
@@ -114,6 +116,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
   --color-warning: var(--warning);
   --color-ring: var(--ring);
   --color-brand-logo: var(--brand-logo);

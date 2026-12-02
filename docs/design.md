@@ -61,7 +61,7 @@ Brand: the Bangladesh flag. **Green leads, red is a small accent.** Values live 
 `text-primary-text`, …). Theme follows the system by default (next-themes,
 `attribute="class"`, `defaultTheme="system"`, `enableSystem`).
 
-Contrast ratios were measured (WCAG 2.1). ⚠ marks pairs that fail; see §2.7.
+Contrast ratios were measured (WCAG 2.1). A few brand values were adjusted to pass; see §2.7.
 
 ### 2.1 Color tokens
 
@@ -73,19 +73,20 @@ Contrast ratios were measured (WCAG 2.1). ⚠ marks pairs that fail; see §2.7.
 | `--surface` | `#FFFFFF` | `#0E281E` | Cards, dialogs, rows, popovers |
 | `--surface-hover` | `#F1F4EE` | `#163A2C` | Hovered / pressed / selected card or row |
 | `--border` | `rgba(6,18,13,.10)` | `rgba(173,224,196,.16)` | Hairlines, card borders (decorative) |
-| `--border-strong` | `rgba(6,18,13,.22)` | `rgba(173,224,196,.30)` | Emphasised dividers ⚠ below 3:1 for input borders |
+| `--border-strong` | `rgba(6,18,13,.45)` | `rgba(173,224,196,.45)` | Input borders, outlined buttons, emphasised dividers (3.08 / 3.31) |
 | `--foreground` | `#0B1F17` | `#F2F0E8` | Main text |
 | `--muted-foreground` | `#4A6157` | `#9DB5A8` | Secondary text, placeholders |
-| `--subtle-foreground` | `#7A8E84` | `#5F7A6C` | Disabled / decorative only ⚠ fails AA as text |
+| `--subtle-foreground` | `#7A8E84` | `#7F978A` | Disabled / decorative only ⚠ light fails AA as text |
 | `--primary` | `#1A8456` | `#2FB27A` | Primary buttons, solid hero tile, switches on |
 | `--primary-hover` | `#156B46` | `#5FD39F` | Primary button hover |
 | `--primary-foreground` | `#FFFFFF` | `#06120D` | Text/icons on primary |
 | `--primary-text` | `#17784F` | `#5FD39F` | Green used as text or icon (links, eyebrows) |
 | `--primary-soft` | `rgba(26,132,86,.12)` | `rgba(47,178,122,.18)` | Selected / success fills, ghost icon tiles |
-| `--accent` | `#C8202C` | `#E8343F` | Flag red: live dot, alerts, destructive. **1–2 elements per screen max.** |
-| `--accent-foreground` | `#FFFFFF` | `#FFFFFF` | Text on accent ⚠ dark 4.20:1 |
+| `--accent` | `#C8202C` | `#D62B36` | Flag red fill: live dot, alerts, destructive. **1–2 elements per screen max.** |
+| `--accent-foreground` | `#FFFFFF` | `#FFFFFF` | Text on accent (5.68 / 4.93) |
+| `--accent-text` | `#C8202C` | `#FF6B73` | Red used as text or icon (5.68 / 5.67 on surface) |
 | `--accent-soft` | `rgba(200,32,44,.10)` | `rgba(232,52,63,.20)` | Alert backgrounds |
-| `--warning` | `#9A6B00` | `#E9B949` | Only "almost right" (60–84%). Use on surface. |
+| `--warning` | `#8F6300` | `#E9B949` | Only "almost right" (60–84%). Passes on page bg and surface. |
 | `--ring` | `#1A8456` | `#5FD39F` | Focus ring |
 | `--brand-logo` | `#006B4F` | `#006B4F` | Only behind the logo |
 
@@ -155,14 +156,16 @@ The user can raise text size in Settings (100% / 115% / 130%). Everything uses `
 - Custom hand/sign icons are SVGs in the same stroke style.
 - Every icon-only button has a visible tooltip **and** an `aria-label`.
 
-### 2.7 Open contrast issues (owner to decide)
-| Pair | Light | Dark | Rule |
-|---|---|---|---|
-| `subtle-foreground` as text | 3.13 on bg, 3.48 on surface | 4.08 on bg, 3.35 on surface | 4.5:1, so decorative/disabled only |
-| `border-strong` vs surface | 1.63 | 2.21 | 3:1 for input borders |
-| `warning` on page bg | 4.22 (4.69 on surface) | passes | 4.5:1 |
-| white on `accent` | passes | 4.20 | 4.5:1 |
-| `accent` as text | passes | 3.72 on surface | 4.5:1 |
+### 2.7 Contrast adjustments to the brand palette
+These values were changed from the original brand sheet so every pair passes WCAG AA:
+dark `subtle-foreground` `#5F7A6C` → `#7F978A`, `border-strong` alpha `.22`/`.30` → `.45`,
+light `warning` `#9A6B00` → `#8F6300`, dark `accent` `#E8343F` → `#D62B36`, and a new
+`accent-text` token for red text or icons.
+
+Remaining exception: light `subtle-foreground` (3.13 on bg, 3.48 on surface) stays as
+the brand value and is used **only for disabled or decorative items**, never for
+readable text. Placeholders use `muted-foreground`.
+
 ---
 
 ## 3. Accessibility rules (non-negotiable)

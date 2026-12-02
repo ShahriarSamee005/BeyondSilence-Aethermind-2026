@@ -65,6 +65,7 @@
       "primaryText": "Green links and icons",
       "primarySoft": "Selected and success fills",
       "accent": "Live, alerts, delete",
+      "accentText": "Red text and icons",
       "accentSoft": "Error fills",
       "warning": "Almost right (60 to 84%)",
       "brandLogo": "Behind the logo only"

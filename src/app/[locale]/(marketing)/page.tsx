@@ -35,6 +35,7 @@ const SWATCHES = [
   { token: 'primary-text', label: 'primaryText', className: 'bg-primary-text' },
   { token: 'primary-soft', label: 'primarySoft', className: 'bg-primary-soft' },
   { token: 'accent', label: 'accent', className: 'bg-accent' },
+  { token: 'accent-text', label: 'accentText', className: 'bg-accent-text' },
   { token: 'accent-soft', label: 'accentSoft', className: 'bg-accent-soft' },
   { token: 'warning', label: 'warning', className: 'bg-warning' },
   { token: 'brand-logo', label: 'brandLogo', className: 'bg-brand-logo' },

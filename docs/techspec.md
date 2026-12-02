@@ -446,7 +446,7 @@ the text card is always visible, so nothing is lost. This is a browser API, not 
 :root { --background: #F4F3EC; --surface: #FFFFFF; --foreground: #0B1F17;
         --primary: #1A8456; --primary-text: #17784F; --accent: #C8202C; --ring: #1A8456; /* … */ }
 .dark { --background: #06120D; --surface: #0E281E; --foreground: #F2F0E8;
-        --primary: #2FB27A; --primary-text: #5FD39F; --accent: #E8343F; --ring: #5FD39F; /* … */ }
+        --primary: #2FB27A; --primary-text: #5FD39F; --accent: #D62B36; --ring: #5FD39F; /* … */ }
 
 /* Map every token to a Tailwind utility. Components never use hex. */
 @theme inline {
