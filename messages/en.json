@@ -1,0 +1,101 @@
+{
+  "common": {
+    "appName": "Beyond Silence",
+    "tagline": "Learn Bangla Sign Language",
+    "redirecting": "Taking you to Beyond Silence…",
+    "continueInLocale": "Continue in English",
+    "language": {
+      "label": "Change language",
+      "en": "English",
+      "bn": "বাংলা"
+    },
+    "theme": {
+      "darkMode": "Dark mode"
+    },
+    "reduceMotion": {
+      "label": "Reduce motion",
+      "systemOn": "Your device asks for less motion, so animations are already off.",
+      "systemOff": "Your device allows motion. Turn this on to switch animations off here."
+    },
+    "notFound": {
+      "metaTitle": "Page not found",
+      "title": "We couldn't find that page",
+      "body": "The link may be old or mistyped. Let's get you back to learning.",
+      "home": "Go to the home page"
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "app": "Open the app"
+  },
+  "p0": {
+    "meta": {
+      "title": "Beyond Silence — Learn Bangla Sign Language",
+      "description": "Learn and practice Bangla Sign Language with step-by-step lessons and simulated practice feedback."
+    },
+    "hero": {
+      "eyebrow": "Foundations test page",
+      "title": "Learn Bangla Sign Language, one sign at a time.",
+      "body": "This page checks the base of our project: fonts, colors, language, theme and motion. The real landing page replaces it soon."
+    },
+    "controls": {
+      "title": "Try the controls",
+      "body": "Switch the language, the theme and motion. Your choices are saved in this browser."
+    },
+    "type": {
+      "title": "Type and color",
+      "display": "Display font for headings",
+      "body": "Body font for reading. Short sentences, friendly words, and plenty of space."
+    },
+    "tokens": {
+      "title": "Color tokens",
+      "body": "Honey means learning and progress. Teal is only for Translate.",
+      "bg": "Page background",
+      "surface": "Cards and panels",
+      "surface2": "Tinted highlights",
+      "ink": "Main text",
+      "inkMuted": "Secondary text",
+      "border": "Decorative dividers",
+      "borderStrong": "Input borders",
+      "honey": "Primary fills",
+      "onHoney": "Text on honey",
+      "amberText": "Links and focus ring",
+      "teal": "Translate accent",
+      "success": "Passed, mastered",
+      "danger": "Errors"
+    },
+    "scroll": {
+      "title": "Smooth scroll and scroll reveal",
+      "body": "These cards fade in once as you scroll down. With reduce motion on, they simply stay visible.",
+      "learn": {
+        "title": "Learn",
+        "body": "Watch a sign step by step."
+      },
+      "practice": {
+        "title": "Practice",
+        "body": "Try it and get gentle feedback."
+      },
+      "translate": {
+        "title": "Translate",
+        "body": "Use what you learned."
+      }
+    },
+    "hover": {
+      "title": "Hover card",
+      "body": "Hover over the card or move to it with the Tab key.",
+      "cardTitle": "Open the app preview",
+      "cardBody": "See Rina's learning streak on the app placeholder page."
+    },
+    "app": {
+      "meta": {
+        "title": "App dashboard — Beyond Silence",
+        "description": "The Beyond Silence learner dashboard (placeholder)."
+      },
+      "title": "App dashboard — coming in P3",
+      "body": "This placeholder reads the demo learner's progress from the saved store.",
+      "learner": "Demo learner: Rina",
+      "streak": "{days}-day streak",
+      "back": "Back to the test page"
+    }
+  }
+}
