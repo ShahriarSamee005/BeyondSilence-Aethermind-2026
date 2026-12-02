@@ -112,7 +112,7 @@ only under these rules. Every external file must be logged in **`docs/ASSETS.md`
 | Icons | lucide-react (already a dependency), custom SVGs we draw | Keep one stroke style. |
 | SDG icons | Official UN SDG icons (sdgs.un.org) | Follow the UN usage guidelines: don't change the icon, informational use only, never imply UN endorsement. |
 | Fonts | Google Fonts via `next/font` | Already in techspec. |
-| Our logo | **We design it ourselves** (SVG: the flag's red disc with two white waves on `brand-logo` green) | Keep it consistent with the existing Beyond Silence branding if a logo exists. |
+| Our logo | **The team's existing logo** (`logo.jpg` in the repo root; PNG sizes in `public/brand/`) | Don't redraw or recolour it. Make new sizes from `logo.jpg`. |
 
 ### 4.2 Not allowed
 - ❌ Images from Google Images, Pinterest, news sites, or anywhere without a clear free license.
@@ -204,7 +204,7 @@ P2 and P3 can run **in parallel** (different owners) once P1 passes.
 - [x] **Marketing layout:** `MarketingNav` (sticky, shrinks after scroll, mobile full-screen menu) + `Footer`.
 - [x] **App layout:** `AppSidebar` (full ↔ icon rail, state remembered), `AppTopbar` (search, streak, EN|বাং, theme, Demo as, avatar), `MobileTabBar` + `MoreSheet` (vaul).
 - [x] `CommandMenu` skeleton (⌘K / Ctrl K opens, lists all pages).
-- [x] Our **logo** (SVG) + favicon (`src/app/icon.svg`). App icons (PNG apple-touch, manifest) still to do before P6.
+- [x] Our **logo** (the team's `logo.jpg`) as favicon (`src/app/icon.png`), apple-touch icon (`src/app/apple-icon.png`), web manifest (`src/app/manifest.ts`) and the nav/sidebar mark.
 - [x] A hidden dev page `/[locale]/app/_kit` showing every component in every state (remove or hide before P6).
 
 **✅ Gate P1**
@@ -402,7 +402,7 @@ Update this at every stand-up.
 | Practice camera mode | `video` (default) / `webcam` | Team | Dec 4 (P3) |
 | Final prices (BDT) | from business.md | Pitch lead | Dec 4 (P4) |
 | Official submission time | — | Team lead | Today |
-| Existing Beyond Silence logo/colors to reuse? | **New SVG made in P1** (flag disc + two waves). Swap if an old logo exists. | Design | Dec 3 (P1) |
+| Existing Beyond Silence logo/colors to reuse? | **Use the team's existing logo** (`logo.jpg`, added Dec 3). It replaced the temporary SVG mark. | Design | Dec 3 (P1) |
 
 ---
 

@@ -1,24 +1,19 @@
+import Image from 'next/image';
 import { cn } from '@/lib/utils';
 
 /**
- * Beyond Silence mark: the flag's red disc on `brand-logo` green, with two white
- * waves rising from it ("sound becomes shape"). Same drawing as src/app/icon.svg.
+ * The team's Beyond Silence logo (source: /logo.jpg, resized into public/brand/).
+ * Decorative (alt=""): the app name always sits next to it or in a labelled link.
  */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 64 64"
-      aria-hidden="true"
-      focusable="false"
-      className={cn('size-9 shrink-0', className)}
-    >
-      <rect width="64" height="64" rx="17" className="fill-brand-logo" />
-      <circle cx="26" cy="32" r="11" className="fill-accent" />
-      <g fill="none" strokeWidth="4.5" strokeLinecap="round" className="stroke-white">
-        <path d="M38.02 19.98A17 17 0 0 1 38.02 44.02" />
-        <path d="M42.97 15.03A24 24 0 0 1 42.97 48.97" />
-      </g>
-    </svg>
+    <Image
+      src="/brand/logo-96.png"
+      alt=""
+      width={96}
+      height={96}
+      className={cn('size-9 shrink-0 rounded-[27%]', className)}
+    />
   );
 }
 
