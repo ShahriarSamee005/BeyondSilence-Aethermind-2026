@@ -1,11 +1,9 @@
 import {
   BookOpen,
-  Crown,
   Hand,
   House,
   MessagesSquare,
   Presentation,
-  Settings,
   TrendingUp,
   type LucideIcon,
 } from 'lucide-react';
@@ -18,15 +16,11 @@ export type NavKey =
   | 'translate'
   | 'progress'
   | 'teacher'
-  | 'settings'
-  | 'premium'
-  | 'onboarding'
   | 'landing'
   | 'howItWorks'
   | 'institutions'
   | 'pricing'
-  | 'impact'
-  | 'about';
+  | 'impact';
 
 export interface NavItem {
   key: NavKey;
@@ -46,33 +40,28 @@ export const appPrimaryNav: NavItem[] = [
   { key: 'progress', href: '/app/progress', icon: TrendingUp },
 ];
 
+/** Round 1 ships the Teacher view only; Settings and Premium come after Round 1. */
 export const appSecondaryNav: NavItem[] = [
   { key: 'teacher', href: '/app/teacher', icon: Presentation },
-  { key: 'settings', href: '/app/settings', icon: Settings },
 ];
-
-export const premiumNav: NavItem = { key: 'premium', href: '/app/premium', icon: Crown };
 
 /** Mobile tab bar: the first four primary pages; the rest live in the More sheet. */
 export const mobileTabNav = appPrimaryNav.slice(0, 4);
-export const moreSheetNav: NavItem[] = [appPrimaryNav[4], ...appSecondaryNav, premiumNav];
+export const moreSheetNav: NavItem[] = [appPrimaryNav[4], ...appSecondaryNav];
 
-/** Marketing top bar links (design.md §5.1). */
+/**
+ * Marketing top bar links (design.md §5.1). Round 1 has one public page, so these
+ * jump to its sections (plan.md §0.4: no separate Institutions/Pricing/Impact pages).
+ */
 export const marketingNav: NavItem[] = [
   { key: 'howItWorks', href: '/#how-it-works' },
-  { key: 'institutions', href: '/institutions' },
-  { key: 'pricing', href: '/pricing' },
-  { key: 'impact', href: '/impact' },
+  { key: 'institutions', href: '/#institutions' },
+  { key: 'pricing', href: '/#pricing' },
+  { key: 'impact', href: '/#impact' },
 ];
 
-/** Public pages, for the footer and the command menu. */
-export const sitePages: NavItem[] = [
-  { key: 'landing', href: '/' },
-  { key: 'institutions', href: '/institutions' },
-  { key: 'pricing', href: '/pricing' },
-  { key: 'impact', href: '/impact' },
-  { key: 'about', href: '/about' },
-];
+/** Public pages and sections, for the command menu. */
+export const sitePages: NavItem[] = [{ key: 'landing', href: '/' }, ...marketingNav];
 
 /** Active-link test. `pathname` comes from next-intl (no locale prefix). */
 export function isActive(pathname: string, href: string): boolean {

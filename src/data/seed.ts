@@ -29,6 +29,13 @@ export function seedProgress(): ProgressData {
         lastPracticedAt: '2026-11-30T18:20:00+06:00',
         nextReviewAt: '2026-12-04T18:00:00+06:00',
       },
+      sorry: {
+        status: 'mastered',
+        bestScore: 86,
+        attempts: 4,
+        lastPracticedAt: '2026-11-29T18:40:00+06:00',
+        nextReviewAt: '2026-12-05T18:00:00+06:00',
+      },
       'thank-you': {
         status: 'learning',
         bestScore: 75,

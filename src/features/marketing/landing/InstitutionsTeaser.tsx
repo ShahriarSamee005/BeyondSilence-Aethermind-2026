@@ -33,7 +33,11 @@ export function InstitutionsTeaser() {
   ];
 
   return (
-    <section aria-labelledby="inst-title" className={`${container} ${sectionY}`}>
+    <section
+      id="institutions"
+      aria-labelledby="inst-title"
+      className={`${container} ${sectionY} scroll-mt-20`}
+    >
       <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="flex flex-col gap-6">
           <SectionHeader
@@ -43,7 +47,7 @@ export function InstitutionsTeaser() {
             body={t('body')}
           />
           <Button asChild size="lg" variant="secondary" className="w-fit">
-            <Link href="/institutions">
+            <Link href="/app/teacher">
               {t('cta')}
               <ArrowRight aria-hidden="true" strokeWidth={1.75} />
             </Link>

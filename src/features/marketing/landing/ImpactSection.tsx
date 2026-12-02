@@ -1,9 +1,7 @@
-import { ArrowRight, BookCheck, Building2, TrendingUp, UsersRound } from 'lucide-react';
+import { BookCheck, Building2, TrendingUp, UsersRound } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { SdgBadge } from '@/components/common/SdgBadge';
 import { Stagger, StaggerItem } from '@/components/motion/Stagger';
-import { Button } from '@/components/ui/button';
-import { Link } from '@/i18n/navigation';
 import { container, IconTile, SectionHeader, sectionY } from './shared';
 
 const GOALS = [
@@ -22,7 +20,11 @@ const INDICATORS = [
 export function ImpactSection() {
   const t = useTranslations('landing.impact');
   return (
-    <section aria-labelledby="impact-title" className={`${container} ${sectionY}`}>
+    <section
+      id="impact"
+      aria-labelledby="impact-title"
+      className={`${container} ${sectionY} scroll-mt-20`}
+    >
       <SectionHeader id="impact-title" eyebrow={t('eyebrow')} title={t('title')} />
 
       <Stagger as="ul" className="mt-12 grid gap-5 md:grid-cols-2">
@@ -55,13 +57,6 @@ export function ImpactSection() {
           </StaggerItem>
         ))}
       </Stagger>
-
-      <Button asChild variant="ghost" className="mt-8 w-fit">
-        <Link href="/impact">
-          {t('cta')}
-          <ArrowRight aria-hidden="true" strokeWidth={1.75} />
-        </Link>
-      </Button>
     </section>
   );
 }

@@ -6,7 +6,7 @@ import { Stagger, StaggerItem } from '@/components/motion/Stagger';
 import { Badge } from '@/components/ui/badge';
 import { formatNumber, formatPercent } from '@/lib/format';
 import { cn } from '@/lib/utils';
-import { HandLandmarks } from './HandLandmarks';
+import { HandLandmarks } from '@/components/common/HandLandmarks';
 import { container, IconTile, SectionHeader, sectionY } from './shared';
 
 /**

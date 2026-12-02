@@ -1,10 +1,8 @@
-import { ArrowRight, Check, HeartHandshake } from 'lucide-react';
+import { Check, HeartHandshake } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/motion/Stagger';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { plans } from '@/data/plans';
-import { Link } from '@/i18n/navigation';
 import { formatNumber } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { Locale, Plan } from '@/services/types';
@@ -24,7 +22,7 @@ export function PricingPreview() {
   };
 
   return (
-    <section aria-labelledby="pricing-title" className="bg-background-2">
+    <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-20 bg-background-2">
       <div className={`${container} ${sectionY}`}>
         <SectionHeader
           id="pricing-title"
@@ -79,18 +77,8 @@ export function PricingPreview() {
               <h3 className="text-h3">{sponsor.name[locale]}</h3>
               <p className="font-normal text-muted-foreground">{t('sponsorBody')}</p>
             </div>
-            <Button asChild variant="outline" className="w-fit">
-              <Link href="/institutions">{t('sponsorCta')}</Link>
-            </Button>
           </div>
         )}
-
-        <Button asChild variant="ghost" className="mt-8 w-fit">
-          <Link href="/pricing">
-            {t('cta')}
-            <ArrowRight aria-hidden="true" strokeWidth={1.75} />
-          </Link>
-        </Button>
       </div>
     </section>
   );

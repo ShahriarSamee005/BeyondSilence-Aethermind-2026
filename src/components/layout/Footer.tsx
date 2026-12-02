@@ -7,23 +7,23 @@ import { config } from '@/lib/config';
 import { formatNumber } from '@/lib/format';
 import { appPrimaryNav, type NavItem } from '@/lib/nav';
 
-const columns: { key: 'product' | 'organizations' | 'company'; items: NavItem[] }[] = [
+const columns: { key: 'product' | 'organizations'; items: NavItem[] }[] = [
   {
     key: 'product',
     items: [
       { key: 'howItWorks', href: '/#how-it-works' },
       ...appPrimaryNav.slice(1, 4),
-      { key: 'pricing', href: '/pricing' },
+      { key: 'pricing', href: '/#pricing' },
     ],
   },
   {
     key: 'organizations',
     items: [
-      { key: 'institutions', href: '/institutions' },
-      { key: 'impact', href: '/impact' },
+      { key: 'institutions', href: '/#institutions' },
+      { key: 'teacher', href: '/app/teacher' },
+      { key: 'impact', href: '/#impact' },
     ],
   },
-  { key: 'company', items: [{ key: 'about', href: '/about' }] },
 ];
 
 /** Marketing footer: logo, link columns, SDG badges, license, repo link, language, honesty note. */
@@ -34,7 +34,7 @@ export async function Footer() {
 
   return (
     <footer className="mt-24 border-t border-border bg-background-2">
-      <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-14 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+      <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-14 md:grid-cols-[1.6fr_repeat(2,1fr)]">
         <div className="flex flex-col gap-4">
           <Logo name={t('common.appName')} />
           <p className="max-w-xs font-normal text-muted-foreground">{t('footer.tagline')}</p>

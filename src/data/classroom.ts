@@ -2,7 +2,7 @@ import type { Classroom } from '@/services/types';
 
 /**
  * Demo classroom for the Teacher view (design.md §6.14). Fictional demo data.
- * Five learners for now (landing teaser); the full class (28 learners) comes in P4.
+ * Five fictional learners, shown on the landing teaser and the Teacher view.
  */
 export const demoClassroom: Classroom = {
   id: 'demo-class-6b',

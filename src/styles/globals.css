@@ -215,6 +215,17 @@
   /* Landing: floating cards drift gently; the hero glow breathes. Reduce motion stops both. */
   --animate-drift: drift 6s var(--ease-in-out) infinite alternate;
   --animate-glow: glow 5s var(--ease-in-out) infinite alternate;
+  /* App: the drawn hand "signs" while no clip is recorded. Speed = inline duration. */
+  --animate-sign: sign-wave 1.6s var(--ease-in-out) infinite alternate;
+
+  @keyframes sign-wave {
+    from {
+      transform: rotate(-9deg) translateX(-3%);
+    }
+    to {
+      transform: rotate(9deg) translateX(3%);
+    }
+  }
 
   @keyframes drift {
     from {

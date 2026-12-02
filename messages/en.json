@@ -62,15 +62,11 @@
     "translate": "Translate",
     "progress": "Progress",
     "teacher": "Teacher view",
-    "settings": "Settings",
-    "premium": "Premium",
-    "onboarding": "Get started",
     "landing": "Home page",
     "howItWorks": "How it works",
     "institutions": "For institutions",
     "pricing": "Pricing",
     "impact": "Impact",
-    "about": "About us",
     "startFree": "Start learning free",
     "menu": "Menu",
     "openMenu": "Open menu",
@@ -83,19 +79,6 @@
     "searchShortcut": "Ctrl K",
     "more": "More",
     "moreDescription": "More pages, the theme and the demo role."
-  },
-  "p0": {
-    "app": {
-      "meta": {
-        "title": "App dashboard | Beyond Silence",
-        "description": "The Beyond Silence learner dashboard (placeholder)."
-      },
-      "title": "App dashboard: coming in P3",
-      "body": "This placeholder reads the demo learner's progress from the saved store.",
-      "learner": "Demo learner: Rina",
-      "streak": "{days}-day streak",
-      "back": "Back to the test page"
-    }
   },
   "command": {
     "title": "Command menu",
@@ -110,113 +93,14 @@
     "switchLanguage": "Switch language (English / বাংলা)",
     "toggleTheme": "Turn dark mode on or off"
   },
-  "premium": {
-    "title": "Unlock every lesson",
-    "body": "Free through your school, or upgrade to Premium.",
-    "cta": "See Premium",
-    "sponsored": "Sponsored by your school"
-  },
   "footer": {
     "tagline": "Learn Bangla Sign Language step by step, then use it every day.",
     "product": "Product",
     "organizations": "For organizations",
-    "company": "Company",
     "copyright": "© {year} Beyond Silence. Built for Aethermind 2026.",
     "honesty": "AI results in this demo are simulated.",
     "license": "Open source under the MIT license",
     "github": "Code on GitHub"
-  },
-  "comingSoon": {
-    "body": "This page is on its way. It is built in an upcoming step of the project."
-  },
-  "kit": {
-    "title": "Component kit",
-    "devOnly": "Developers only",
-    "body": "Every shared component in every state. Switch the theme and the language to check both modes.",
-    "states": {
-      "default": "Default",
-      "hover": "Hover",
-      "focus": "Focus",
-      "active": "Active",
-      "disabled": "Disabled",
-      "loading": "Loading"
-    },
-    "sections": {
-      "button": "Button",
-      "chip": "Chip",
-      "badge": "Badge and tags",
-      "input": "Input and select",
-      "tabs": "Tabs",
-      "switch": "Switch",
-      "accordion": "Accordion",
-      "progress": "Progress and scores",
-      "card": "Card and skeleton",
-      "kpi": "KPI tiles and top bar parts",
-      "overlays": "Dialog, sheet, tooltip and toast",
-      "motion": "Reveal and stagger"
-    },
-    "variants": {
-      "primary": "Primary",
-      "secondary": "Secondary",
-      "outline": "Outline",
-      "ghost": "Ghost",
-      "destructive": "Destructive",
-      "sizes": "Sizes",
-      "chip": "Filter chip (active = selected)",
-      "neutral": "Neutral",
-      "solid": "Solid",
-      "accent": "Alert",
-      "warning": "Almost right",
-      "input": "Text input",
-      "cardDefault": "Default card",
-      "cardHover": "Hovered card",
-      "cardHero": "Hero card",
-      "cardLocked": "Locked card"
-    },
-    "sample": {
-      "button": "Add sign",
-      "small": "Small",
-      "large": "Large",
-      "chip": "Daily use",
-      "input": "Search signs",
-      "invalidLabel": "School code",
-      "invalidMessage": "That code did not work. Check it and try again.",
-      "selectLabel": "Video speed",
-      "tabsLabel": "Video view",
-      "tabFront": "Front",
-      "tabSide": "Side",
-      "tabSlow": "Slow motion",
-      "tabFrontBody": "The signer faces the camera.",
-      "tabSideBody": "The signer turns to the side so you can see hand depth.",
-      "switch_off": "Mirror video",
-      "switch_on": "Left-handed mode",
-      "switch_disabled": "High contrast (disabled)",
-      "q1": "Do I need a camera?",
-      "q1Answer": "No. You can practice with a sample video too.",
-      "q2": "Is the score real AI?",
-      "q2Answer": "Not yet. In this demo every score is simulated.",
-      "progress": "Lesson progress",
-      "ringLabel": "Daily goal: {done} of {goal} minutes",
-      "cardBody": "A short line that explains the card.",
-      "cardLockedBody": "Part of Premium, or free through your school.",
-      "kpiStreak": "Day streak",
-      "kpiSigns": "Signs learned",
-      "kpiSignsHint": "Out of 30 in level 1",
-      "kpiAccuracy": "Average match",
-      "avatar": "Demo learner: Rina",
-      "openDialog": "Open dialog",
-      "dialogTitle": "Leave this lesson?",
-      "dialogBody": "Your progress so far is saved.",
-      "cancel": "Stay",
-      "confirm": "Leave",
-      "openSheet": "Open side sheet",
-      "sheetTitle": "Lesson notes",
-      "hoverMe": "Hover or focus me",
-      "tooltip": "Tooltips explain icon buttons",
-      "showToast": "Show a toast",
-      "toast": "Nice work! Sign saved.",
-      "reveal": "This box rises and fades in once when you scroll to it."
-    }
   },
   "landing": {
     "meta": {
@@ -314,7 +198,7 @@
       "eyebrow": "For institutions",
       "title": "Schools, universities and NGOs: track every learner from one dashboard.",
       "body": "Assign lessons, see who needs help, and report progress to sponsors.",
-      "cta": "See institution plans",
+      "cta": "Open the teacher view",
       "previewLabel": "Preview of the teacher dashboard with demo data",
       "demoData": "Demo data",
       "kpiLearners": "Learners",
@@ -334,9 +218,7 @@
       "popular": "Most popular",
       "priceSoon": "Price coming soon",
       "institutionPrice": "Per student per year, or a site license",
-      "sponsorBody": "Fund Premium for a deaf student's family, and get an impact report.",
-      "sponsorCta": "Become a sponsor",
-      "cta": "Compare all plans"
+      "sponsorBody": "Fund Premium for a deaf student's family, and get an impact report."
     },
     "impact": {
       "eyebrow": "Impact",
@@ -365,8 +247,7 @@
       "institutions": {
         "title": "Institutions",
         "body": "Schools and NGOs onboarded"
-      },
-      "cta": "See our impact plan"
+      }
     },
     "feasibility": {
       "eyebrow": "Built to be real",
@@ -402,5 +283,196 @@
       "body": "Your first sign is one tap away. It's free to start.",
       "cta": "Start learning free"
     }
+  },
+  "camera": {
+    "chip": "Practice camera · demo video",
+    "framing": "Keep your head and chest inside the frame.",
+    "recording": "Recording…",
+    "analyzing": "Checking your sign…",
+    "countdownLive": "Starting in {count}",
+    "chipTranslate": "Translate camera · demo video"
+  },
+  "player": {
+    "label": "Sign video: {word}",
+    "placeholderLabel": "Drawn hand showing the sign for {word} (the video is being recorded)",
+    "placeholder": "Our deaf signers are recording this video. Until then, the drawn hand shows the movement.",
+    "play": "Play",
+    "pause": "Pause",
+    "speed": "Playback speed",
+    "speedValue": "{value}×",
+    "mirror": "Mirror"
+  },
+  "app": {
+    "status": {
+      "new": "New",
+      "learning": "Learning",
+      "mastered": "Mastered"
+    },
+    "premium": "Premium",
+    "lockedNote": "Free through your school or NGO, or with Premium.",
+    "categoryMeta": "{count, plural, one {# sign} other {# signs}} · {mastered} mastered",
+    "categoryProgress": "{name}: lessons mastered",
+    "openCategory": "Open lessons"
+  },
+  "home": {
+    "meta": {
+      "title": "Home",
+      "description": "Your Beyond Silence dashboard: continue your lesson, practice and see your progress."
+    },
+    "greeting": "Welcome back, {name}",
+    "continueLabel": "Continue learning",
+    "continueCta": "Continue lesson",
+    "goalTitle": "Daily goal",
+    "goalValue": "{done} of {goal} minutes today",
+    "goalLabel": "Daily goal: {done} of {goal} minutes",
+    "streak": "{days}-day streak",
+    "practiceTitle": "Practice today",
+    "practiceBody": "Signs you are still learning, weakest first.",
+    "practiceEmpty": "All caught up! Start a new lesson.",
+    "practiceCta": "Practice",
+    "practiceSign": "Practice {word}",
+    "best": "Best {score}",
+    "progressTitle": "Your progress",
+    "masteredLabel": "Signs mastered",
+    "accuracyLabel": "Avg. best score",
+    "progressCta": "See all progress",
+    "categoriesTitle": "Explore categories",
+    "seeAll": "See all",
+    "translateTitle": "Ready to use what you know?",
+    "translateBody": "Translate recognizes signs from your lesson vocabulary.",
+    "translateCta": "Try Translate"
+  },
+  "learn": {
+    "meta": {
+      "title": "Learn",
+      "description": "Bangla Sign Language lessons by category, one sign at a time.",
+      "categoryDescription": "{name}: Bangla Sign Language lessons on Beyond Silence."
+    },
+    "title": "Learn",
+    "body": "Short video lessons, one sign at a time. Slow them down, mirror them, then practice.",
+    "allCategories": "All categories",
+    "lockedBanner": "This is a Premium category. Learners get it free through their school or NGO, or with Premium.",
+    "best": "Best {score}",
+    "practice": "Practice",
+    "practiceSign": "Practice {word}"
+  },
+  "lesson": {
+    "meta": {
+      "description": "Learn the sign for \"{name}\" in Bangla Sign Language, then practice it."
+    },
+    "bestScore": "Best score {score}",
+    "difficulty": {
+      "1": "Easy",
+      "2": "Medium",
+      "3": "Hard"
+    },
+    "stepsTitle": "Step by step",
+    "stepsPending": "Our deaf signers are writing the steps for this sign. We never publish made-up instructions. Until then, watch the video at 0.5× and copy it.",
+    "mistake": "Common mistake",
+    "tip": "Memory tip",
+    "practiceCta": "Practice this sign",
+    "next": "Next: {word}"
+  },
+  "practice": {
+    "meta": {
+      "title": "Practice",
+      "description": "Practice Bangla Sign Language and get a match score with tips.",
+      "sessionDescription": "Practice the sign for \"{name}\" and get feedback."
+    },
+    "hubTitle": "Practice",
+    "hubBody": "Pick a sign, sign it to the camera, and get a match score with tips to improve.",
+    "toPractice": "To practice",
+    "review": "Mastered: review anytime",
+    "best": "Best {score}",
+    "backToHub": "All practice",
+    "sessionTitle": "Practice: {word}",
+    "intro": "Watch the lesson first if you need to. Press Start, sign after the countdown, and get your match score and tips.",
+    "cameraLabel": "Practice camera",
+    "cameraNote": "Round 1 demo: a recorded attempt plays instead of your camera.",
+    "start": "Start attempt",
+    "again": "Try again",
+    "target": "Target sign",
+    "watchLesson": "Watch the lesson",
+    "resultTitle": "Your result",
+    "resultEmpty": "Your match score and tips will show here after your first attempt.",
+    "feedbackTitle": "Feedback",
+    "feedbackKind": {
+      "good": "Good",
+      "fix": "To fix"
+    },
+    "historyTitle": "Your attempts",
+    "historyEmpty": "Each attempt's score shows here.",
+    "attemptN": "Attempt {n}",
+    "passedTitle": "You passed! \"{word}\" is mastered.",
+    "passedBody": "Great work. It is saved to your progress.",
+    "seeProgress": "See your progress",
+    "nextSign": "Next: {word}"
+  },
+  "translate": {
+    "meta": {
+      "title": "Translate",
+      "description": "Sign to the camera and see the word in English and Bangla."
+    },
+    "title": "Translate",
+    "body": "Sign to the camera and see the word in English and Bangla.",
+    "banner": "Recognizes signs from your lesson vocabulary ({count} words). Sentence translation is coming later.",
+    "cameraLabel": "Translate camera",
+    "recognize": "Recognize a sign",
+    "again": "Recognize another sign",
+    "resultTitle": "We think this means",
+    "confidence": "{percent} sure",
+    "alternative": "Also possible: {word}",
+    "notRight": "Not right? Practice this sign",
+    "empty": "Press the button, then sign a word from your lessons."
+  },
+  "progress": {
+    "meta": {
+      "title": "Progress",
+      "description": "Signs mastered, scores, streak and category progress."
+    },
+    "title": "Progress",
+    "body": "Every practice attempt counts.",
+    "reset": "Reset demo progress",
+    "resetDone": "Demo progress reset.",
+    "kpiMastered": "Signs mastered",
+    "kpiAccuracy": "Avg. best score",
+    "kpiStreak": "Day streak",
+    "kpiToday": "Minutes today",
+    "ofTotal": "{value}/{total}",
+    "goalHint": "Goal: {goal} min",
+    "weekTitle": "This week",
+    "dayDone": "{day}: practiced",
+    "dayMissed": "{day}: no practice",
+    "categoriesTitle": "Categories",
+    "ringLabel": "{name}: {mastered} of {total} mastered",
+    "signsTitle": "All signs",
+    "streakHint": "Days in a row"
+  },
+  "teacher": {
+    "meta": {
+      "title": "Teacher view",
+      "description": "How a school or NGO tracks its learners on Beyond Silence (demo data)."
+    },
+    "licensed": "Licensed school",
+    "demoData": "Demo data: fictional school and learners",
+    "subtitle": "{className} · {count, plural, one {# learner} other {# learners}}",
+    "kpiLearners": "Learners",
+    "kpiAccuracy": "Avg. match",
+    "kpiNeedHelp": "Need attention",
+    "kpiSponsored": "Sponsored seats",
+    "tableTitle": "Learners",
+    "colName": "Name",
+    "colProgress": "Lesson progress",
+    "colAccuracy": "Avg. match",
+    "colActive": "Last active",
+    "colStatus": "Status",
+    "progressOf": "Lesson progress of {name}",
+    "status": {
+      "on-track": "On track",
+      "needs-help": "Needs help",
+      "inactive": "Inactive"
+    },
+    "sponsorTitle": "Sponsored seats",
+    "sponsorBody": "{count} seats paid for by {sponsor}. These learners get every lesson free."
   }
 }

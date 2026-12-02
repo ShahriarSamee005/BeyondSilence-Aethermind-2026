@@ -4,7 +4,7 @@ import { SimulatedTag } from '@/components/common/SimulatedTag';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
 import { formatPercent } from '@/lib/format';
-import { HandLandmarks } from './HandLandmarks';
+import { HandLandmarks } from '@/components/common/HandLandmarks';
 import { container } from './shared';
 import { SplitHeadline } from './SplitHeadline';
 
@@ -27,13 +27,13 @@ export function HeroSection() {
           <p className="max-w-xl text-body-lg font-normal text-muted-foreground">{t('body')}</p>
           <div className="flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <Link href="/app/onboarding">
+              <Link href="/app">
                 {t('ctaPrimary')}
                 <ArrowRight aria-hidden="true" strokeWidth={1.75} />
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/institutions">{t('ctaSecondary')}</Link>
+              <Link href="/#institutions">{t('ctaSecondary')}</Link>
             </Button>
           </div>
         </div>

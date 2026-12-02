@@ -23,7 +23,7 @@ export function FinalCta() {
         </h2>
         <p className="max-w-xl text-body-lg font-normal text-muted-foreground">{t('body')}</p>
         <Button asChild size="lg">
-          <Link href="/app/onboarding">
+          <Link href="/app">
             {t('cta')}
             <ArrowRight aria-hidden="true" strokeWidth={1.75} />
           </Link>

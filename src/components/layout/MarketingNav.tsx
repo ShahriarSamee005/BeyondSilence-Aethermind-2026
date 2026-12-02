@@ -78,7 +78,7 @@ export function MarketingNav() {
           <LanguageToggle compact />
           <ThemeToggle compact />
           <Button asChild className="hidden sm:inline-flex">
-            <Link href="/app/onboarding">
+            <Link href="/app">
               {t('nav.startFree')}
               <ArrowRight aria-hidden="true" strokeWidth={1.75} />
             </Link>
@@ -114,7 +114,7 @@ export function MarketingNav() {
                 </ul>
               </nav>
               <Button asChild size="lg" className="mt-auto w-full">
-                <Link href="/app/onboarding" onClick={() => setMenuOpen(false)}>
+                <Link href="/app" onClick={() => setMenuOpen(false)}>
                   {t('nav.startFree')}
                   <ArrowRight aria-hidden="true" strokeWidth={1.75} />
                 </Link>

@@ -1,13 +1,12 @@
 'use client';
 
-import { Crown, PanelLeftClose, PanelLeftOpen, School } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { LogoMark } from '@/components/common/Logo';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { Link, usePathname } from '@/i18n/navigation';
-import { appPrimaryNav, appSecondaryNav, isActive, premiumNav, type NavItem } from '@/lib/nav';
+import { appPrimaryNav, appSecondaryNav, isActive, type NavItem } from '@/lib/nav';
 import { cn } from '@/lib/utils';
-import { useDemo } from '@/stores/demo';
 import { useSettings } from '@/stores/settings';
 import { useHydrated } from '@/stores/useHydrated';
 import { useMediaQuery } from '@/stores/useMediaQuery';
@@ -59,7 +58,6 @@ export function AppSidebar() {
   const hydrated = useHydrated();
   const storedCollapsed = useSettings((s) => s.sidebarCollapsed);
   const setCollapsed = useSettings((s) => s.setSidebarCollapsed);
-  const premiumUnlocked = useDemo((s) => s.premiumUnlocked);
   const isDesktop = useMediaQuery('(min-width: 1024px)');
   const collapsed = hydrated && storedCollapsed;
   const isRail = !isDesktop || collapsed;
@@ -104,43 +102,6 @@ export function AppSidebar() {
         </ul>
 
         <div className="mt-auto flex flex-col gap-2 pt-4">
-          {hydrated && premiumUnlocked ? (
-            <span
-              className={cn(
-                'items-center gap-2 rounded-md bg-primary-soft px-3 py-2 text-small font-semibold text-primary-text',
-                'hidden lg:flex lg:group-data-[collapsed=true]/sidebar:hidden',
-              )}
-            >
-              <School aria-hidden="true" className="size-5 shrink-0" strokeWidth={1.75} />
-              {t('premium.sponsored')}
-            </span>
-          ) : (
-            <>
-              <div className="hidden flex-col gap-2 rounded-lg border border-border bg-surface p-4 lg:flex lg:group-data-[collapsed=true]/sidebar:hidden">
-                <span className="inline-flex items-center gap-2 font-bold">
-                  <Crown
-                    aria-hidden="true"
-                    className="size-5 text-primary-text"
-                    strokeWidth={1.75}
-                  />
-                  {t('premium.title')}
-                </span>
-                <span className="text-small font-normal text-muted-foreground">
-                  {t('premium.body')}
-                </span>
-                <Link
-                  href={premiumNav.href}
-                  className="inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-4 text-small font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
-                >
-                  {t('premium.cta')}
-                </Link>
-              </div>
-              <div className="lg:hidden lg:group-data-[collapsed=true]/sidebar:block">
-                <SidebarLink item={premiumNav} isRail={isRail} />
-              </div>
-            </>
-          )}
-
           <button
             type="button"
             onClick={() => setCollapsed(!collapsed)}

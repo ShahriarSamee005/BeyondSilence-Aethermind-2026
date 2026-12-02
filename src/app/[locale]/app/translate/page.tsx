@@ -1,11 +1,13 @@
-import { ComingSoon, comingSoonMetadata } from '@/components/common/ComingSoon';
-
-// TEMPORARY placeholder: the real page is built in a later phase (plan.md).
+import { setRequestLocale } from 'next-intl/server';
+import { TranslateView } from '@/features/translate/TranslateView';
+import { toAppLocale } from '@/i18n/routing';
+import { appMetadata } from '@/lib/metadata';
 
 type Props = { params: Promise<{ locale: string }> };
 
-export const generateMetadata = ({ params }: Props) => comingSoonMetadata(params, 'translate');
+export const generateMetadata = ({ params }: Props) => appMetadata(params, 'translate');
 
-export default function Page({ params }: Props) {
-  return <ComingSoon params={params} page="translate" area="app" />;
+export default async function Page({ params }: Props) {
+  setRequestLocale(toAppLocale((await params).locale));
+  return <TranslateView />;
 }

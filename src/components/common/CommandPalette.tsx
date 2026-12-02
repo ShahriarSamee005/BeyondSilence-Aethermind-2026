@@ -15,12 +15,12 @@ import {
 import { DialogOverlay } from '@/components/ui/dialog';
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { LOCALE_STORAGE_KEY, type AppLocale } from '@/i18n/routing';
-import { appPrimaryNav, appSecondaryNav, premiumNav, sitePages, type NavItem } from '@/lib/nav';
+import { appPrimaryNav, appSecondaryNav, sitePages, type NavItem } from '@/lib/nav';
 import { useSettings } from '@/stores/settings';
 
 /**
- * Command palette (design.md §5.2). Skeleton for P1: every page in R1 order, plus quick
- * actions. Lesson and sign search arrives with the content in P3.
+ * Command palette (design.md §5.2): every page in R1 order, plus quick actions.
+ * Sign search was cut for Round 1 (plan.md P3).
  */
 export function CommandPalette({
   open,
@@ -96,7 +96,7 @@ export function CommandPalette({
             <CommandList>
               <CommandEmpty>{t('command.empty')}</CommandEmpty>
               <CommandGroup heading={t('command.app')}>
-                {[...appPrimaryNav, ...appSecondaryNav, premiumNav].map(pageItem)}
+                {[...appPrimaryNav, ...appSecondaryNav].map(pageItem)}
               </CommandGroup>
               <CommandGroup heading={t('command.actions')}>
                 <CommandItem

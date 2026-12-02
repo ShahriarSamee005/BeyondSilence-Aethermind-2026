@@ -8,7 +8,10 @@ import type { PracticeResult, SignProgress } from '@/services/types';
 export type { LearnerRole, ProgressData };
 
 interface ProgressActions {
-  /** Store a practice attempt (best score, attempts, mastered at ≥ pass threshold). */
+  /**
+   * Store a practice attempt (best score, attempts, mastered at ≥ pass threshold).
+   * Each attempt also counts as one minute toward today's goal.
+   */
   recordAttempt: (result: PracticeResult) => void;
   setRole: (role: LearnerRole) => void;
   setDailyGoal: (minutes: number) => void;
@@ -37,7 +40,10 @@ export const useProgress = create<ProgressState>()(
             status: result.passed || prev.status === 'mastered' ? 'mastered' : 'learning',
             lastPracticedAt: now,
           };
-          return { signs: { ...state.signs, [result.signId]: next } };
+          return {
+            signs: { ...state.signs, [result.signId]: next },
+            minutesToday: state.minutesToday + 1,
+          };
         }),
       setRole: (role) => set({ role }),
       setDailyGoal: (dailyGoalMin) => set({ dailyGoalMin }),

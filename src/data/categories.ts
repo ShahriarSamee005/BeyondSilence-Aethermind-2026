@@ -1,8 +1,9 @@
 import type { Category } from '@/services/types';
 
 /**
- * Lesson categories. Minimal placeholder for P0 — filled in P3 (plan.md).
- * MVP categories: Daily Use, Family, Food (design.md §8).
+ * Lesson categories for the Round 1 mockup (design.md §8: Daily Use, Family, Food).
+ * Food is a Premium category, so the library can show the lock.
+ * `icon` is a key of `categoryIcons` in `lib/icons.ts`.
  */
 export const categories: Category[] = [
   {
@@ -11,7 +12,7 @@ export const categories: Category[] = [
     icon: 'Sun',
     tier: 'free',
     status: 'available',
-    signIds: ['hello', 'thank-you'],
+    signIds: ['hello', 'thank-you', 'sorry', 'please', 'yes', 'no'],
   },
   {
     id: 'family',
@@ -19,14 +20,14 @@ export const categories: Category[] = [
     icon: 'Users',
     tier: 'free',
     status: 'available',
-    signIds: ['mother'],
+    signIds: ['mother', 'father', 'brother', 'sister'],
   },
   {
     id: 'food',
     name: { en: 'Food', bn: 'খাবার' },
     icon: 'Utensils',
     tier: 'premium',
-    status: 'coming-soon',
-    signIds: [],
+    status: 'available',
+    signIds: ['water', 'rice'],
   },
 ];
