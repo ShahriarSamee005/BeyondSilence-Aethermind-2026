@@ -224,18 +224,19 @@ P2 and P3 can run **in parallel** (different owners) once P1 passes.
 **Goal:** the 12 landing sections from design.md §6.1, telling the full story in EN + BN.
 
 **Tasks**
-- [ ] 1 Hero (learning-first headline, team sign clip in a camera frame, floating score card, two CTAs)
-- [ ] 2 Problem (pinned, count-up 1.7M+ / ~7 schools, grey → warm transition)
-- [ ] 3 Why learning is broken (3 cards)
-- [ ] 4 How it works: Learn → **Practice (biggest)** → Translate (horizontal pin on desktop, stack on mobile)
-- [ ] 5 Who it's for (role cards)
-- [ ] 6 For institutions teaser (mini teacher dashboard preview)
-- [ ] 7 Pricing preview (reads from `data/plans.ts`) + Sponsor strip
-- [ ] 8 Impact & SDGs (4.5 + 10.2, indicators)
-- [ ] 9 Built to be real (pipeline line-draw, honest vocabulary note)
-- [ ] 10 Team · 11 Final CTA · 12 Footer
-- [ ] Page metadata + OG image for `/en` and `/bn`
-- [ ] Every image used is logged in `docs/ASSETS.md` (§4)
+- [x] 1 Hero (learning-first headline, camera frame, floating score card, two CTAs). ⚠️ Shows a drawn hand (tracked points) until the team sign clip is recorded.
+- [x] 2 Problem (pinned, count-up 1.7M+ / ~7 schools, grey → warm transition)
+- [x] 3 Why learning is broken (3 cards)
+- [x] 4 How it works: Learn → **Practice (biggest)** → Translate. Cut: horizontal pin (responsive grid instead). Previews are live mini mockups, not screenshots.
+- [x] 5 Who it's for (role cards)
+- [x] 6 For institutions teaser (mini teacher dashboard preview, labelled demo data). Cut: tilt.
+- [x] 7 Pricing preview (reads from `data/plans.ts`) + Sponsor strip
+- [x] 8 Impact & SDGs (4.5 + 10.2, indicators)
+- [x] 9 Built to be real (pipeline line-draw, honest vocabulary note)
+- [x] 11 Final CTA · 12 Footer (license, GitHub link via `NEXT_PUBLIC_REPO_URL`, EN/বাং)
+- [ ] 10 Team: built, but hidden until `src/data/team.ts` has the real names, roles and photos.
+- [x] Page metadata + OG image for `/en` and `/bn` (set `NEXT_PUBLIC_SITE_URL` on Vercel so the image link is absolute)
+- [x] Every image used is logged in `docs/ASSETS.md` (§4)
 
 **✅ Gate P2**
 - [ ] **Story check (read it top to bottom as a judge):** does it answer, in order: *What's the problem? → Why now/why broken? → What's the solution? → Who is it for? → How does it make money? → What's the impact (SDG)? → Can they really build it?* Every answer must be visible without clicking.
@@ -390,7 +391,7 @@ Update this at every stand-up.
 |---|---|---|---|
 | P0 Setup | ✅ Done | ✅ | Brand palette + Inter applied after the gate (Dec 3). |
 | P1 Design system & shells | 🟡 Built | 🟡 All checks pass except axe (run with the axe DevTools extension) | Cut: cursor-follow glow on buttons. Placeholder pages for every nav link until P2–P4. |
-| P2 Landing | ⬜ | ⬜ | |
+| P2 Landing | 🟡 Built | 🟡 Checked at 360/768/1280, EN+BN, light/dark, reduce motion. Open: Lighthouse run, team data, hero clip, stats source (context.md) | Cut: horizontal pin, dashboard tilt. |
 | P3 Learner app | ⬜ | ⬜ | |
 | P4 Business & B2B | ⬜ | ⬜ | |
 | P5 Polish | ⬜ | ⬜ | |

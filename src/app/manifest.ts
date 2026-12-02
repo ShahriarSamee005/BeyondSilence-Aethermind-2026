@@ -7,9 +7,9 @@ export const dynamic = 'force-static';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: en.p0.meta.title,
+    name: en.landing.meta.title,
     short_name: en.common.appName,
-    description: en.p0.meta.description,
+    description: en.landing.meta.description,
     start_url: '/en/app/',
     display: 'standalone',
     background_color: '#006b4f',

@@ -11,7 +11,7 @@ import en from '../../messages/en.json';
 // message files directly and shows the loader in English and Bangla.
 export const metadata: Metadata = {
   title: en.common.appName,
-  description: en.p0.meta.description,
+  description: en.landing.meta.description,
 };
 
 export default function RootPage() {

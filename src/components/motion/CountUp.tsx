@@ -15,19 +15,29 @@ import { useReduceMotion } from '@/stores/useReduceMotion';
  */
 export function CountUp({
   value,
+  prefix = '',
   suffix = '',
+  decimals = 0,
   durationSec = 1.2,
   className,
 }: {
   value: number;
+  prefix?: string;
   suffix?: string;
+  /** Fraction digits shown while counting and at the end (1.7 → `decimals={1}`). */
+  decimals?: number;
   durationSec?: number;
   className?: string;
 }) {
   const locale = useLocale();
   const ref = useRef<HTMLSpanElement>(null);
   const reduce = useReduceMotion();
-  const final = `${formatNumber(value, locale)}${suffix}`;
+  const fmt = (n: number) =>
+    `${prefix}${formatNumber(n, locale, {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    })}${suffix}`;
+  const final = fmt(value);
 
   useGSAP(
     () => {
@@ -36,14 +46,14 @@ export function CountUp({
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         const counter = { n: 0 };
-        el.textContent = `${formatNumber(0, locale)}${suffix}`;
+        el.textContent = fmt(0);
         gsap.to(counter, {
           n: value,
           duration: durationSec,
           ease: gsapEase.out,
           scrollTrigger: { trigger: el, start: 'top 90%', once: true },
           onUpdate: () => {
-            el.textContent = `${formatNumber(Math.round(counter.n), locale)}${suffix}`;
+            el.textContent = fmt(counter.n);
           },
           onComplete: () => {
             el.textContent = final;
@@ -55,7 +65,7 @@ export function CountUp({
       });
       return () => mm.revert();
     },
-    { dependencies: [value, locale, reduce, suffix], revertOnUpdate: true },
+    { dependencies: [value, locale, reduce, prefix, suffix, decimals], revertOnUpdate: true },
   );
 
   return (

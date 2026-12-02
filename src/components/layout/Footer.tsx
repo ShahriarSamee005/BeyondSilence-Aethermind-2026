@@ -1,7 +1,9 @@
 import { getLocale, getTranslations } from 'next-intl/server';
+import { LanguageToggle } from '@/components/common/LanguageToggle';
 import { Logo } from '@/components/common/Logo';
 import { SdgBadge } from '@/components/common/SdgBadge';
 import { Link } from '@/i18n/navigation';
+import { config } from '@/lib/config';
 import { formatNumber } from '@/lib/format';
 import { appPrimaryNav, type NavItem } from '@/lib/nav';
 
@@ -24,7 +26,7 @@ const columns: { key: 'product' | 'organizations' | 'company'; items: NavItem[] 
   { key: 'company', items: [{ key: 'about', href: '/about' }] },
 ];
 
-/** Marketing footer: logo, link columns, SDG badges, honesty note. */
+/** Marketing footer: logo, link columns, SDG badges, license, repo link, language, honesty note. */
 export async function Footer() {
   const t = await getTranslations();
   const locale = await getLocale();
@@ -60,9 +62,26 @@ export async function Footer() {
         ))}
       </div>
       <div className="border-t border-border">
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-4 py-6 text-small text-muted-foreground md:flex-row md:justify-between">
-          <p>{t('footer.copyright', { year })}</p>
-          <p>{t('footer.honesty')}</p>
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-4 py-6 text-small text-muted-foreground md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-1">
+            <p>{t('footer.copyright', { year })}</p>
+            <p>
+              {t('footer.license')}
+              {config.repoUrl && (
+                <>
+                  {' · '}
+                  <a
+                    href={config.repoUrl}
+                    className="font-semibold text-foreground underline underline-offset-4 hover:text-primary-text"
+                  >
+                    {t('footer.github')}
+                  </a>
+                </>
+              )}
+            </p>
+            <p>{t('footer.honesty')}</p>
+          </div>
+          <LanguageToggle className="w-fit" />
         </div>
       </div>
     </footer>

@@ -85,69 +85,6 @@
     "moreDescription": "More pages, the theme and the demo role."
   },
   "p0": {
-    "meta": {
-      "title": "Beyond Silence | Learn Bangla Sign Language",
-      "description": "Learn and practice Bangla Sign Language with step-by-step lessons and simulated practice feedback."
-    },
-    "hero": {
-      "eyebrow": "Foundations test page",
-      "title": "Learn Bangla Sign Language, one sign at a time.",
-      "body": "This page checks the base of our project: fonts, colors, language, theme and motion. The real landing page replaces it soon."
-    },
-    "controls": {
-      "title": "Try the controls",
-      "body": "Switch the language, the theme and motion. Your choices are saved in this browser."
-    },
-    "type": {
-      "title": "Type and color",
-      "display": "Inter for every heading",
-      "body": "Inter for reading too. Short sentences, friendly words, and plenty of space."
-    },
-    "tokens": {
-      "title": "Color tokens",
-      "body": "Green leads. Red is a small accent for live and alert moments.",
-      "background": "Page background",
-      "background2": "Sidebar and top bar",
-      "background3": "Inputs and table headers",
-      "surface": "Cards and dialogs",
-      "surfaceHover": "Hovered card or row",
-      "border": "Hairlines and dividers",
-      "borderStrong": "Strong outlines",
-      "foreground": "Main text",
-      "mutedForeground": "Secondary text",
-      "subtleForeground": "Disabled only",
-      "primary": "Main buttons and progress",
-      "primaryHover": "Primary hover",
-      "primaryText": "Green links and icons",
-      "primarySoft": "Selected and success fills",
-      "accent": "Live, alerts, delete",
-      "accentText": "Red text and icons",
-      "accentSoft": "Error fills",
-      "warning": "Almost right (60 to 84%)",
-      "brandLogo": "Behind the logo only"
-    },
-    "scroll": {
-      "title": "Smooth scroll and scroll reveal",
-      "body": "These cards fade in once as you scroll down. With reduce motion on, they simply stay visible.",
-      "learn": {
-        "title": "Learn",
-        "body": "Watch a sign step by step."
-      },
-      "practice": {
-        "title": "Practice",
-        "body": "Try it and get gentle feedback."
-      },
-      "translate": {
-        "title": "Translate",
-        "body": "Use what you learned."
-      }
-    },
-    "hover": {
-      "title": "Hover card",
-      "body": "Hover over the card or move to it with the Tab key.",
-      "cardTitle": "Open the app preview",
-      "cardBody": "See Rina's learning streak on the app placeholder page."
-    },
     "app": {
       "meta": {
         "title": "App dashboard | Beyond Silence",
@@ -185,7 +122,9 @@
     "organizations": "For organizations",
     "company": "Company",
     "copyright": "© {year} Beyond Silence. Built for Aethermind 2026.",
-    "honesty": "AI results in this demo are simulated."
+    "honesty": "AI results in this demo are simulated.",
+    "license": "Open source under the MIT license",
+    "github": "Code on GitHub"
   },
   "comingSoon": {
     "body": "This page is on its way. It is built in an upcoming step of the project."
@@ -277,6 +216,191 @@
       "showToast": "Show a toast",
       "toast": "Nice work! Sign saved.",
       "reveal": "This box rises and fades in once when you scroll to it."
+    }
+  },
+  "landing": {
+    "meta": {
+      "title": "Beyond Silence | Learn Bangla Sign Language",
+      "description": "Learn Bangla Sign Language with short video lessons, then practice with an AI coach that checks your signing. Free to start.",
+      "ogAlt": "Beyond Silence logo on a green background"
+    },
+    "hero": {
+      "eyebrow": "Bangla Sign Language, for everyone",
+      "title": "Learn Bangla Sign Language, with an AI coach that watches and helps.",
+      "body": "Practice any time. Get instant feedback. Then use it to talk with anyone.",
+      "ctaPrimary": "Start learning free",
+      "ctaSecondary": "For schools & NGOs",
+      "visualLabel": "Illustration of the practice camera: it tracks the points of a learner's hand and shows a simulated 92% match.",
+      "cameraChip": "Practice camera",
+      "scoreLabel": "Match",
+      "scoreNote": "Great signing!",
+      "translateChip": "Translate → “Thank you”"
+    },
+    "problem": {
+      "eyebrow": "The problem",
+      "deafLabel": "profoundly deaf people in Bangladesh",
+      "deafSuffix": "M+",
+      "schoolsLabel": "schools teach Bangla Sign Language",
+      "schoolsSuffix": "",
+      "line": "They can communicate. The people around them just never learned how."
+    },
+    "broken": {
+      "eyebrow": "Why it's hard today",
+      "title": "Learning sign language is broken",
+      "teachers": {
+        "title": "No teachers nearby",
+        "body": "Only a handful of schools teach Bangla Sign Language, and most families live far from one."
+      },
+      "videos": {
+        "title": "YouTube can't correct you",
+        "body": "A video shows you the sign, but nobody tells you whether your hand is right."
+      },
+      "meaning": {
+        "title": "A small change flips the meaning",
+        "body": "Move one finger or turn your palm, and you may be saying a different word."
+      }
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Learn it. Practice it. Use it.",
+      "body": "Three steps, always in this order. Practice is where you really improve.",
+      "stepLabel": "Step {n}",
+      "learn": {
+        "title": "Learn",
+        "body": "Short video lessons you can slow down and mirror, with written steps next to every video.",
+        "sign": "Thank you",
+        "steps": "Written steps, a common mistake and a memory tip from our own signers."
+      },
+      "practice": {
+        "title": "Practice",
+        "body": "Sign in front of your camera. The AI coach scores your sign and tells you what to fix.",
+        "badge": "The heart of the app",
+        "camera": "Camera",
+        "tip": "Nice work! Try it once more to lock it in."
+      },
+      "translate": {
+        "title": "Translate",
+        "body": "When you're ready, the camera turns signs from our lesson vocabulary into text and voice.",
+        "resultLabel": "We think this means",
+        "resultWord": "Thank you",
+        "sure": "{percent} sure"
+      }
+    },
+    "audience": {
+      "eyebrow": "Who it's for",
+      "title": "For everyone who wants to connect",
+      "families": {
+        "title": "Families",
+        "body": "Talk with your child, sibling or parent from the very first week."
+      },
+      "teachers": {
+        "title": "Teachers",
+        "body": "Bring signing into class and follow every learner's progress."
+      },
+      "employers": {
+        "title": "Employers & coworkers",
+        "body": "Build a workplace where deaf colleagues are part of every conversation."
+      },
+      "students": {
+        "title": "Students",
+        "body": "Learn a new language at your own pace and earn a certificate."
+      },
+      "deaf": {
+        "title": "Deaf & non-verbal users",
+        "body": "Use Translate to be understood by people who don't sign yet."
+      }
+    },
+    "institutions": {
+      "eyebrow": "For institutions",
+      "title": "Schools, universities and NGOs: track every learner from one dashboard.",
+      "body": "Assign lessons, see who needs help, and report progress to sponsors.",
+      "cta": "See institution plans",
+      "previewLabel": "Preview of the teacher dashboard with demo data",
+      "demoData": "Demo data",
+      "kpiLearners": "Learners",
+      "kpiAccuracy": "Avg. match",
+      "kpiSponsored": "Sponsored",
+      "progressOf": "Lesson progress of {name}",
+      "status": {
+        "on-track": "On track",
+        "needs-help": "Needs help",
+        "inactive": "Inactive"
+      }
+    },
+    "pricing": {
+      "eyebrow": "Pricing",
+      "title": "Free to start. Built to grow.",
+      "body": "Learners start free. Schools, NGOs and sponsors make it sustainable.",
+      "popular": "Most popular",
+      "priceSoon": "Price coming soon",
+      "institutionPrice": "Per student per year, or a site license",
+      "sponsorBody": "Fund Premium for a deaf student's family, and get an impact report.",
+      "sponsorCta": "Become a sponsor",
+      "cta": "Compare all plans"
+    },
+    "impact": {
+      "eyebrow": "Impact",
+      "title": "Built for the UN Sustainable Development Goals",
+      "sdg4": {
+        "target": "Target 4.5",
+        "reason": "Equal access to education for people with disabilities, starting with the people who teach and live with them."
+      },
+      "sdg10": {
+        "target": "Target 10.2",
+        "reason": "Social inclusion for everyone, whatever their ability. Shared language is the first step."
+      },
+      "measureTitle": "What we will measure in our pilots",
+      "learners": {
+        "title": "Learners",
+        "body": "People actively learning"
+      },
+      "signs": {
+        "title": "Signs mastered",
+        "body": "Signs passed in practice"
+      },
+      "accuracy": {
+        "title": "Accuracy gain",
+        "body": "How much practice scores improve"
+      },
+      "institutions": {
+        "title": "Institutions",
+        "body": "Schools and NGOs onboarded"
+      },
+      "cta": "See our impact plan"
+    },
+    "feasibility": {
+      "eyebrow": "Built to be real",
+      "title": "How the AI coach works",
+      "body": "No special gear. Just a phone or laptop camera.",
+      "stepLabel": "Step {n}",
+      "camera": {
+        "title": "Camera",
+        "body": "Your webcam or phone camera."
+      },
+      "landmarks": {
+        "title": "Hand & body points",
+        "body": "We track points on your hands, face and body, not your photo."
+      },
+      "model": {
+        "title": "Sequence model",
+        "body": "A model reads how those points move over time."
+      },
+      "result": {
+        "title": "Word + confidence",
+        "body": "It names the sign and how sure it is."
+      },
+      "datasets": "Trained on public Bangla Sign Language datasets (BdSLW60, BdSLW401) plus our own recordings.",
+      "honestTitle": "Honest by design.",
+      "honest": "It starts with a defined vocabulary and grows to sentences over time. In this demo, every AI result is simulated."
+    },
+    "team": {
+      "eyebrow": "Team",
+      "title": "The people behind Beyond Silence"
+    },
+    "final": {
+      "title": "Break the silence, one sign at a time.",
+      "body": "Your first sign is one tap away. It's free to start.",
+      "cta": "Start learning free"
     }
   }
 }

@@ -212,6 +212,28 @@
   --animate-slide-out-top: slide-out-top 200ms ease-in;
   --animate-accordion-down: accordion-down 250ms var(--ease-out);
   --animate-accordion-up: accordion-up 200ms ease-in;
+  /* Landing: floating cards drift gently; the hero glow breathes. Reduce motion stops both. */
+  --animate-drift: drift 6s var(--ease-in-out) infinite alternate;
+  --animate-glow: glow 5s var(--ease-in-out) infinite alternate;
+
+  @keyframes drift {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes glow {
+    from {
+      opacity: 0.55;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 0.9;
+      transform: scale(1.04);
+    }
+  }
 
   @keyframes fade-in {
     from {
@@ -359,4 +381,11 @@ html[data-reduce-motion='true'] *::after {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
   scroll-behavior: auto !important;
+}
+
+/* Landing "problem" section: the warm, lit end state (grey silence → green light). */
+.warm-light {
+  background:
+    radial-gradient(70rem 40rem at 50% 115%, var(--primary-soft), transparent 70%),
+    radial-gradient(36rem 24rem at 88% 0%, var(--accent-soft), transparent 70%), var(--background);
 }
