@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Beyond Silence
 
-## Getting Started
+**Learn and practice Bangla Sign Language (BdSL) with an AI coach — then use what you learned to
+talk with anyone.** Learning comes first; sign → text translation is the supporting feature.
 
-First, run the development server:
+Built for **Aethermind 2026** (Edtech).
+
+> **Round 1 = static mockup.** All AI results are **simulated** and labeled "Demo — simulated".
+> There is no backend, no database, no login and no ML code in this repository.
+
+## Stack
+
+- [Next.js](https://nextjs.org) (App Router, `output: 'export'`) + React + TypeScript
+- [Tailwind CSS v4](https://tailwindcss.com) with design tokens in `src/styles/globals.css`
+- [Motion](https://motion.dev) (UI interactions) · [GSAP](https://gsap.com) + ScrollTrigger (scroll
+  storytelling) · [Lenis](https://lenis.darkroom.engineering) (smooth scroll)
+- [next-intl](https://next-intl.dev) (English + বাংলা, static routes `/en/…` and `/bn/…`)
+- [next-themes](https://github.com/pacocoursey/next-themes) · [Zustand](https://zustand.docs.pmnd.rs)
+  (mock state in localStorage) · [sonner](https://sonner.emilkowal.ski) ·
+  [lucide-react](https://lucide.dev)
+- `clsx`, `tailwind-merge`, `class-variance-authority`
+- Fonts via `next/font/google`: Fraunces, Plus Jakarta Sans, Tiro Bangla, Hind Siliguri
+- Tooling: ESLint (+ `eslint-plugin-jsx-a11y`), Prettier (+ Tailwind plugin)
+
+The full library list with licenses is completed in Phase 6 (see `docs/plan.md`).
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm i
+npm run dev        # http://localhost:3000
+npm run check      # lint + typecheck + i18n:check + build (static export → out/)
+npm start          # serve the built out/ folder
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Copy `.env.example` to `.env.local` to change the data source or the practice camera mode.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Docs
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [`docs/design.md`](docs/design.md) — tokens, accessibility, motion, screens
+- [`docs/techspec.md`](docs/techspec.md) — stack, structure, contracts, patterns
+- [`docs/plan.md`](docs/plan.md) — phases, gates and rules
 
-## Learn More
+## Credits
 
-To learn more about Next.js, take a look at the following resources:
+See [`docs/ASSETS.md`](docs/ASSETS.md) for every external asset, its source and license.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](LICENSE) © 2026 Beyond Silence Team
