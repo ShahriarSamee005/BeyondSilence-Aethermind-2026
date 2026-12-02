@@ -306,13 +306,13 @@ P5 or P6:** if P3 finishes late, skip P4 entirely.
 screen recording for the video. Believable, honest, and it updates the progress state.
 
 **Tasks (must)**
-- [ ] `data/categories.ts` + `data/signs.ts` filled (8–12 signs is enough; poster placeholders allowed until clips arrive; steps stay empty until our signers write them). Mock `LessonService`.
-- [ ] **Home dashboard** (simplified design.md §6.7): continue lesson, goal ring, practice today, categories, small Translate card last.
-- [ ] Learn library (category cards with premium lock) + Category page.
-- [ ] Lesson detail: `SignVideoPlayer` (play/pause, **0.5× / 0.75× / 1×**, mirror), written steps, "Practice this sign" CTA, next lesson. Works with a placeholder until the clip exists.
-- [ ] Practice session: `CameraStage` in **`video` mode** (pre-recorded attempt clip or placeholder), countdown, scripted results 62 → 75 → 88 ✓, feedback list, confetti on pass, progress store update.
-- [ ] Translate: vocabulary banner, camera stage, result card (EN+BN, confidence, "Demo: simulated"), "Practice this sign" link.
-- [ ] Progress: KPI tiles, a simple 7-day streak row, category rings.
+- [x] `data/categories.ts` + `data/signs.ts` filled (12 signs: Daily Use 6, Family 4, Food 2 Premium). Steps stay empty until our signers write them. Clips are listed in `src/lib/media.ts` once recorded.
+- [x] **Home dashboard** (simplified design.md §6.7): continue lesson, goal ring, practice today, progress, categories, small Translate card last.
+- [x] Learn library (category cards with premium lock) + Category page.
+- [x] Lesson detail: `SignVideoPlayer` (play/pause, **0.5× / 0.75× / 1×**, mirror), written steps, "Practice this sign" CTA, next lesson. Until a clip exists, the drawn hand moves and the same controls drive it.
+- [x] Practice session: `CameraStage` in **`video` mode** (pre-recorded attempt clip or placeholder), countdown, scripted results 62 → 75 → 88 ✓, feedback list, confetti on pass, progress store update. Plus a simple Practice list page (`/app/practice`).
+- [x] Translate: vocabulary banner, camera stage, result card (EN+BN, confidence, "Demo: simulated"), "Practice this sign" link.
+- [x] Progress: KPI tiles, a simple 7-day streak row, category rings, every sign's status, "Reset demo progress".
 
 **Can cut (P3):** onboarding (moved to P4), Practice hub, side-view tab, cue-point step
 highlight, webcam mode (keep the flag, ship `video`), accuracy chart, streak heatmap,
@@ -337,9 +337,10 @@ out; P5 and P6 come first.
 - [ ] **Existing alternatives** section on the landing page (YouTube videos, the few
       schools, other apps) vs. Beyond Silence. Facts must come from the team's market
       research / the deck, not invented (helps the 25% market criterion).
-- [ ] Teacher view `/app/teacher` (simple): school header + Licensed badge, KPIs, student
-      table, **Sponsored seats** card. Reachable via "Demo as: Teacher".
-- [ ] Short onboarding (role + goal → `/app`).
+- [x] Teacher view `/app/teacher` (simple): school header + Licensed badge, KPIs, student
+      table, **Sponsored seats** card. Reachable via "Demo as: Teacher" and the landing
+      institutions section.
+- [ ] Short onboarding (role + goal → `/app`). Not built: "Start learning free" opens `/app` directly.
 
 **Not for Round 1** (after Dec 11 if useful): `/institutions`, `/pricing`, `/impact`,
 `/about` as separate pages, Premium page, Settings, monthly ↔ yearly toggle, FAQ,
@@ -357,12 +358,12 @@ unit-economics chart. The business model, revenue streams and unit economics liv
 their material.
 
 **Tasks (must)**
-- [ ] **Hide every link to a page we didn't build** (nav, footer, command menu, mobile
+- [x] **Hide every link to a page we didn't build** (nav, footer, command menu, mobile
       "More" sheet), and remove or redirect those placeholder routes. No "coming soon" pages
-      left for judges to find.
+      left for judges to find. (Top-bar and footer links now jump to landing sections.)
 - [ ] Swap placeholders for the sign clips + posters that exist (content lead). File sizes ≤ 1.5 MB.
 - [ ] Fill `src/data/team.ts` (names, roles, optional photos) so the Team section shows.
-- [ ] Remove or hide the `_kit` page. Remove `console.log`s.
+- [x] Remove or hide the `_kit` page. Remove `console.log`s.
 - [ ] Record a **clean screen recording** of the golden path + landing scroll for the video pitch (D2, §0.3).
 - [ ] Take screenshots (desktop + mobile, EN + BN) for the deck (D1).
 
@@ -383,8 +384,8 @@ serious/critical (moved here from P1).
 **Goal:** all 4 public links work and tell the same story.
 
 **Tasks**
-- [ ] README complete (techspec §12 checklist): one-liner, links, **"All AI results are simulated in Round 1"**, full library/tool list with licenses, datasets marked *planned*, how to run, structure, team, credits → `docs/ASSETS.md`. Fix the outdated font list (we use Inter + Hind Siliguri).
-- [ ] README **"AI tools used"** section (rulebook §7.2, required): Claude Code (code and copy help), plus any other AI tool the team used for the deck, video, images or audio.
+- [x] README complete (techspec §12 checklist; team names and the 3 links still to fill in): one-liner, links, **"All AI results are simulated in Round 1"**, full library/tool list with licenses, datasets marked *planned*, how to run, structure, team, credits → `docs/ASSETS.md`. Fix the outdated font list (we use Inter + Hind Siliguri).
+- [x] README **"AI tools used"** section (rulebook §7.2, required): Claude Code (code and copy help). Team adds any other AI tool used for the deck, video, images or audio.
 - [ ] Any image or video made fully by AI carries a visible "AI-generated" label (§7.2).
 - [ ] `docs/ASSETS.md` complete: every external file has source + license.
 - [ ] Final merge to `main` → production deploy on Vercel. Set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_REPO_URL`.
@@ -442,10 +443,10 @@ Update this at every stand-up.
 | P0 Setup | ✅ Done | ✅ | Brand palette + Inter applied after the gate (Dec 3). |
 | P1 Design system & shells | ✅ Done | ✅ (axe scan moved to P5 "Should") | Cut: cursor-follow glow on buttons. Placeholder pages for every nav link; unbuilt ones get hidden in P5. |
 | P2 Landing | 🟡 Built | 🟡 Checked at 360/768/1280, EN+BN, light/dark, reduce motion. Open: Lighthouse run (P5), team data (P5), hero clip, stats source (context.md) | Cut: horizontal pin, dashboard tilt. |
-| P3 Learner app core | ⬜ | ⬜ | Scope trimmed to the core flow (§0.4). |
-| P4 Extras (optional) | ⬜ | ⬜ | Institutions/Pricing/Impact/About pages, Premium, Settings dropped for Round 1. |
-| P5 Polish & recording | ⬜ | ⬜ | |
-| P6 Submission | ⬜ | ⬜ | |
+| P3 Learner app core | ✅ Built | 🟡 Golden path checked in the browser (EN desktop; BN at 360 px), no horizontal scroll at 360 px. Open: real-phone test | Cut: onboarding, side view, cue points, webcam, charts, heatmap, certificates, translate extras, sign search. |
+| P4 Extras (optional) | 🟡 Teacher view built | — | Alternatives section needs the team's market research. Onboarding skipped. Institutions/Pricing/Impact/About pages, Premium, Settings dropped for Round 1. |
+| P5 Polish & recording | 🟡 Links hidden, kit removed | ⬜ | Open: sign clips, team data, screen recording, screenshots, Lighthouse/axe. |
+| P6 Submission | 🟡 README written | ⬜ | Open: links + team in README, Vercel env vars, deploy, push (on the team's go). |
 
 ### Open decisions
 | Decision | Options | Owner | Decide by |
