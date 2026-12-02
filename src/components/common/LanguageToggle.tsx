@@ -11,7 +11,13 @@ import { controlClass } from './control-styles';
  * Switches EN ⇄ বাংলা and stays on the same page.
  * The choice is saved to localStorage (`bs-locale`) for the root `/` redirect.
  */
-export function LanguageToggle({ className }: { className?: string }) {
+export function LanguageToggle({
+  className,
+  compact = false,
+}: {
+  className?: string;
+  compact?: boolean;
+}) {
   const t = useTranslations('common.language');
   const locale = useLocale();
   const pathname = usePathname();
@@ -28,10 +34,14 @@ export function LanguageToggle({ className }: { className?: string }) {
   }
 
   return (
-    <button type="button" onClick={switchLocale} className={cn(controlClass, className)}>
+    <button
+      type="button"
+      onClick={switchLocale}
+      className={cn(controlClass, compact && 'border-transparent bg-transparent px-3', className)}
+    >
       <Languages aria-hidden="true" className="size-5" strokeWidth={1.75} />
       <span className="sr-only">{t('label')}: </span>
-      <span lang={nextLocale}>{t(nextLocale)}</span>
+      <span lang={nextLocale}>{t(compact ? `${nextLocale}Short` : nextLocale)}</span>
     </button>
   );
 }

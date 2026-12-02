@@ -3,6 +3,7 @@
 import { ThemeProvider } from 'next-themes';
 import type { ReactNode } from 'react';
 import { Toaster } from 'sonner';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import { useReduceMotion } from '@/stores/useReduceMotion';
 import { MotionProvider } from './MotionProvider';
 import { SettingsEffects } from './SettingsEffects';
@@ -22,7 +23,7 @@ const themeScriptProps = {
 };
 
 /**
- * next-themes → MotionProvider → SmoothScroll (Lenis) → children + sonner <Toaster />.
+ * next-themes → MotionProvider → TooltipProvider → SmoothScroll (Lenis) → children + sonner <Toaster />.
  * `reduce` = OS prefers-reduced-motion OR settings.reduceMotion (after hydration).
  * When `reduce` is true, Lenis is not mounted at all (native scroll).
  */
@@ -40,10 +41,12 @@ export function Providers({ children }: { children: ReactNode }) {
       <StoreHydration />
       <SettingsEffects reduce={reduce} />
       <MotionProvider reduce={reduce}>
-        <SmoothScroll enabled={!reduce}>
-          {children}
-          <Toaster position="bottom-center" />
-        </SmoothScroll>
+        <TooltipProvider>
+          <SmoothScroll enabled={!reduce}>
+            {children}
+            <Toaster position="bottom-center" />
+          </SmoothScroll>
+        </TooltipProvider>
       </MotionProvider>
     </ThemeProvider>
   );

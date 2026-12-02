@@ -112,7 +112,7 @@ only under these rules. Every external file must be logged in **`docs/ASSETS.md`
 | Icons | lucide-react (already a dependency), custom SVGs we draw | Keep one stroke style. |
 | SDG icons | Official UN SDG icons (sdgs.un.org) | Follow the UN usage guidelines: don't change the icon, informational use only, never imply UN endorsement. |
 | Fonts | Google Fonts via `next/font` | Already in techspec. |
-| Our logo | **We design it ourselves** (SVG, hand motif on `brand-logo` green) | Keep it consistent with the existing Beyond Silence branding if a logo exists. |
+| Our logo | **We design it ourselves** (SVG: the flag's red disc with two white waves on `brand-logo` green) | Keep it consistent with the existing Beyond Silence branding if a logo exists. |
 
 ### 4.2 Not allowed
 - ❌ Images from Google Images, Pinterest, news sites, or anywhere without a clear free license.
@@ -197,24 +197,24 @@ P2 and P3 can run **in parallel** (different owners) once P1 passes.
 **Goal:** every shared component and both layouts are ready, so pages are just assembly.
 
 **Tasks**
-- [ ] shadcn primitives restyled with our tokens: Button (primary/secondary/ghost/outline/destructive), Card, Badge, Chip, Tabs, Dialog, Sheet, Tooltip, Accordion, Switch, Select, Input, Progress, Avatar, Skeleton.
-- [ ] Global focus ring, `SkipLink`, 44 px minimum tap targets.
-- [ ] Motion building blocks: `Reveal`, `Stagger`, `PageTransition`, `CountUp`.
-- [ ] Shared components: `SimulatedTag`, `SdgBadge`, `ProgressRing`, `ConfidenceMeter`, `KpiTile`, `StreakChip`, `ThemeToggle`, `DemoRoleSwitch`.
-- [ ] **Marketing layout:** `MarketingNav` (sticky, shrinks after scroll, mobile full-screen menu) + `Footer`.
-- [ ] **App layout:** `AppSidebar` (full ↔ icon rail, state remembered), `AppTopbar` (search, streak, EN|বাং, theme, Demo as, avatar), `MobileTabBar` + `MoreSheet` (vaul).
-- [ ] `CommandMenu` skeleton (⌘K / Ctrl K opens, lists all pages).
-- [ ] Our **logo** (SVG) + favicon + app icons.
-- [ ] A hidden dev page `/[locale]/app/_kit` showing every component in every state (remove or hide before P6).
+- [x] shadcn primitives restyled with our tokens: Button (primary/secondary/ghost/outline/destructive), Card, Badge, Chip, Tabs, Dialog, Sheet, Tooltip, Accordion, Switch, Select, Input, Progress, Avatar, Skeleton.
+- [x] Global focus ring, `SkipLink`, 44 px minimum tap targets.
+- [x] Motion building blocks: `Reveal`, `Stagger`, `PageTransition`, `CountUp`.
+- [x] Shared components: `SimulatedTag`, `SdgBadge`, `ProgressRing`, `ConfidenceMeter`, `KpiTile`, `StreakChip`, `ThemeToggle`, `DemoRoleSwitch`.
+- [x] **Marketing layout:** `MarketingNav` (sticky, shrinks after scroll, mobile full-screen menu) + `Footer`.
+- [x] **App layout:** `AppSidebar` (full ↔ icon rail, state remembered), `AppTopbar` (search, streak, EN|বাং, theme, Demo as, avatar), `MobileTabBar` + `MoreSheet` (vaul).
+- [x] `CommandMenu` skeleton (⌘K / Ctrl K opens, lists all pages).
+- [x] Our **logo** (SVG) + favicon (`src/app/icon.svg`). App icons (PNG apple-touch, manifest) still to do before P6.
+- [x] A hidden dev page `/[locale]/app/_kit` showing every component in every state (remove or hide before P6).
 
 **✅ Gate P1**
-- [ ] The kit page shows every component in default / hover / focus / active / disabled / loading states, in **light and dark**.
-- [ ] Nav order in the sidebar, tab bar and command menu: **Home, Learn, Practice, Translate, Progress** (R1).
-- [ ] App shell checked at **360, 768, 1024, 1280, 1536 px**: bottom tabs < 768, rail 768–1023, sidebar ≥ 1024.
-- [ ] Keyboard: Tab reaches every nav item with a visible focus ring. ⌘K opens and Esc closes the command menu.
-- [ ] Bangla mode: no clipped or overflowing labels in nav or buttons.
+- [x] The kit page shows every component in default / hover / focus / active / disabled / loading states, in **light and dark**.
+- [x] Nav order in the sidebar, tab bar and command menu: **Home, Learn, Practice, Translate, Progress** (R1).
+- [x] App shell checked at **360, 768, 1024, 1280, 1536 px**: bottom tabs < 768, rail 768–1023, sidebar ≥ 1024.
+- [x] Keyboard: Tab reaches every nav item with a visible focus ring. ⌘K opens and Esc closes the command menu.
+- [x] Bangla mode: no clipped or overflowing labels in nav or buttons.
 - [ ] axe on the kit page and the shell: 0 serious/critical issues.
-- [ ] All P0 checks still pass.
+- [x] All P0 checks still pass.
 
 **Can cut:** the cursor-follow glow on buttons, sidebar collapse animation polish.
 
@@ -388,8 +388,8 @@ Update this at every stand-up.
 
 | Phase | Status | Gate passed | Notes / cuts made |
 |---|---|---|---|
-| P0 Setup | ⬜ Not started | ⬜ | |
-| P1 Design system & shells | ⬜ | ⬜ | |
+| P0 Setup | ✅ Done | ✅ | Brand palette + Inter applied after the gate (Dec 3). |
+| P1 Design system & shells | 🟡 Built | 🟡 All checks pass except axe (run with the axe DevTools extension) | Cut: cursor-follow glow on buttons. Placeholder pages for every nav link until P2–P4. |
 | P2 Landing | ⬜ | ⬜ | |
 | P3 Learner app | ⬜ | ⬜ | |
 | P4 Business & B2B | ⬜ | ⬜ | |
@@ -402,7 +402,7 @@ Update this at every stand-up.
 | Practice camera mode | `video` (default) / `webcam` | Team | Dec 4 (P3) |
 | Final prices (BDT) | from business.md | Pitch lead | Dec 4 (P4) |
 | Official submission time | — | Team lead | Today |
-| Existing Beyond Silence logo/colors to reuse? | reuse / new SVG | Design | Dec 3 (P1) |
+| Existing Beyond Silence logo/colors to reuse? | **New SVG made in P1** (flag disc + two waves). Swap if an old logo exists. | Design | Dec 3 (P1) |
 
 ---
 

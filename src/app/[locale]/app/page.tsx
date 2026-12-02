@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { ArrowLeft } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { P0Toolbar } from '@/components/layout/P0Toolbar';
 import { StreakPreview } from '@/features/progress/p0/StreakPreview';
 import { Link } from '@/i18n/navigation';
 import { toAppLocale } from '@/i18n/routing';
@@ -23,8 +22,7 @@ export default async function AppPlaceholderPage({ params }: Props) {
 
   return (
     <>
-      <P0Toolbar />
-      <main id="main" className="mx-auto flex max-w-[1320px] flex-col gap-6 px-4 py-16">
+      <div className="flex flex-col gap-6 py-4">
         <h1 className="text-h1 font-extrabold">{t('title')}</h1>
         <p className="max-w-2xl text-muted-foreground">{t('body')}</p>
         <StreakPreview />
@@ -35,7 +33,7 @@ export default async function AppPlaceholderPage({ params }: Props) {
           <ArrowLeft aria-hidden="true" className="size-5" strokeWidth={1.75} />
           {t('back')}
         </Link>
-      </main>
+      </div>
     </>
   );
 }

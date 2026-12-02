@@ -3,7 +3,6 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { LanguageToggle } from '@/components/common/LanguageToggle';
 import { ReduceMotionSwitch } from '@/components/common/ReduceMotionSwitch';
 import { ThemeToggle } from '@/components/common/ThemeToggle';
-import { P0Toolbar } from '@/components/layout/P0Toolbar';
 import { HoverCard } from '@/features/marketing/p0/HoverCard';
 import { ScrollRevealDemo } from '@/features/marketing/p0/ScrollRevealDemo';
 import { toAppLocale } from '@/i18n/routing';
@@ -51,8 +50,7 @@ export default async function P0TestPage({ params }: Props) {
 
   return (
     <>
-      <P0Toolbar />
-      <main id="main" className="mx-auto max-w-[1200px] px-4">
+      <div className="mx-auto max-w-[1200px] px-4">
         {/* 1: Hero + controls */}
         <section className={section} aria-labelledby="p0-hero">
           <p className="text-small font-semibold text-primary-text">{t('hero.eyebrow')}</p>
@@ -136,7 +134,7 @@ export default async function P0TestPage({ params }: Props) {
           <p className="max-w-2xl text-muted-foreground">{t('hover.body')}</p>
           <HoverCard title={t('hover.cardTitle')} body={t('hover.cardBody')} />
         </section>
-      </main>
+      </div>
     </>
   );
 }

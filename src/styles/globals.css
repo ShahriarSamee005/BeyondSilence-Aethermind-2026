@@ -3,6 +3,27 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* hover / active also match when a parent sets data-force (kit page only: shows each
+ * state side by side without a mouse). Normal hover keeps the (hover: hover) guard. */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &:where([data-force~='hover'] > *) {
+    @slot;
+  }
+}
+@custom-variant active {
+  &:active {
+    @slot;
+  }
+  &:where([data-force~='active'] > *) {
+    @slot;
+  }
+}
+
 /* ------------------------------------------------------------------
  * Beyond Silence colour tokens (design.md §2)
  * Brand: Bangladesh flag. GREEN leads, RED is a small accent.
@@ -179,6 +200,85 @@
   /* Motion: rise + fade in, 200–400 ms, ease-out (mirrors src/lib/motion.ts) */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Enter/exit animations for Radix overlays (data-state=open|closed). */
+  --animate-fade-in: fade-in 200ms var(--ease-out);
+  --animate-fade-out: fade-out 150ms ease-in;
+  --animate-rise-in: rise-in 250ms var(--ease-out);
+  --animate-rise-out: rise-out 150ms ease-in;
+  --animate-slide-in-left: slide-in-left 300ms var(--ease-out);
+  --animate-slide-out-left: slide-out-left 200ms ease-in;
+  --animate-slide-in-top: slide-in-top 300ms var(--ease-out);
+  --animate-slide-out-top: slide-out-top 200ms ease-in;
+  --animate-accordion-down: accordion-down 250ms var(--ease-out);
+  --animate-accordion-up: accordion-up 200ms ease-in;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+  @keyframes rise-out {
+    to {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+  @keyframes slide-in-left {
+    from {
+      translate: -100% 0;
+    }
+  }
+  @keyframes slide-out-left {
+    to {
+      translate: -100% 0;
+    }
+  }
+  @keyframes slide-in-top {
+    from {
+      opacity: 0;
+      translate: 0 -16px;
+    }
+  }
+  @keyframes slide-out-top {
+    to {
+      opacity: 0;
+      translate: 0 -16px;
+    }
+  }
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/* Settings → High contrast: secondary text becomes main text, hairlines become strong. */
+.hc {
+  --muted-foreground: var(--foreground);
+  --border: var(--border-strong);
 }
 
 /* Bangla script needs taller lines and no negative tracking (protects conjuncts). */
@@ -225,6 +325,12 @@ html[data-locale='bn'] {
 
   /* Focus ring on every interactive element, both modes. */
   :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Kit page: show the focus ring without keyboard focus. */
+  [data-force~='focus'] > * {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }

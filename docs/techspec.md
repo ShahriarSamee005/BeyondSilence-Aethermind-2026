@@ -463,6 +463,13 @@ html { font-size: calc(100% * var(--text-scale, 1)); }
   **Hind Siliguri** (bengali subset only, as the glyph fallback Inter lacks). Both
   `display: 'swap'`.
 - Theme: next-themes with `attribute="class"`, `defaultTheme="system"`, `enableSystem`.
+- Overlay enter/exit keyframes (`animate-rise-in`, `animate-slide-in-left`, `animate-accordion-down`, …) live in `@theme`.
+- `hover` and `active` are redefined with `@custom-variant` so they also match inside a
+  `[data-force~="hover|active"]` wrapper. Only the dev kit page (`/[locale]/app/_kit`, folder
+  `%5Fkit`) uses this, to show every state side by side. Real hover keeps `(hover: hover)`.
+- Nested layouts (`(marketing)/layout.tsx`, `app/layout.tsx`) call `setRequestLocale` themselves:
+  layouts render in parallel, and a server component reading the locale without it falls back to
+  `headers()`, which breaks the static export.
 - The high-contrast setting adds `.hc` to `<html>`: muted text → foreground, and borders →
   border-strong.
 

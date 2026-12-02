@@ -7,7 +7,9 @@
     "language": {
       "label": "Change language",
       "en": "English",
-      "bn": "বাংলা"
+      "bn": "বাংলা",
+      "enShort": "EN",
+      "bnShort": "বাং"
     },
     "theme": {
       "darkMode": "Dark mode"
@@ -22,11 +24,65 @@
       "title": "We couldn't find that page",
       "body": "The link may be old or mistyped. Let's get you back to learning.",
       "home": "Go to the home page"
+    },
+    "close": "Close",
+    "skipToContent": "Skip to main content",
+    "demoLearner": "Demo learner: Rina",
+    "demoLearnerInitial": "R",
+    "simulated": {
+      "result": "Demo: simulated result",
+      "feedback": "Demo: simulated feedback"
+    },
+    "sdg": {
+      "number4": "SDG 4",
+      "number10": "SDG 10",
+      "goal4": "Quality education",
+      "goal10": "Reduced inequalities"
+    },
+    "confidence": {
+      "label": "Match score",
+      "pass": "Passed",
+      "almost": "Almost there",
+      "low": "Keep practicing"
+    },
+    "streak": {
+      "label": "{days}-day streak"
+    },
+    "demo": {
+      "label": "Demo as",
+      "learner": "Learner",
+      "teacher": "Teacher"
     }
   },
   "nav": {
     "home": "Home",
-    "app": "Open the app"
+    "app": "Open the app",
+    "learn": "Learn",
+    "practice": "Practice",
+    "translate": "Translate",
+    "progress": "Progress",
+    "teacher": "Teacher view",
+    "settings": "Settings",
+    "premium": "Premium",
+    "onboarding": "Get started",
+    "landing": "Home page",
+    "howItWorks": "How it works",
+    "institutions": "For institutions",
+    "pricing": "Pricing",
+    "impact": "Impact",
+    "about": "About us",
+    "startFree": "Start learning free",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "menuDescription": "Pages of the Beyond Silence website.",
+    "siteNavLabel": "Main",
+    "appNavLabel": "App",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "search": "Search lessons and pages",
+    "searchShortcut": "Ctrl K",
+    "more": "More",
+    "moreDescription": "More pages, the theme and the demo role."
   },
   "p0": {
     "meta": {
@@ -102,6 +158,125 @@
       "learner": "Demo learner: Rina",
       "streak": "{days}-day streak",
       "back": "Back to the test page"
+    }
+  },
+  "command": {
+    "title": "Command menu",
+    "description": "Jump to any page or run a quick action.",
+    "placeholder": "Search pages and actions…",
+    "empty": "Nothing found. Try another word.",
+    "app": "App",
+    "actions": "Quick actions",
+    "site": "Website",
+    "continueLesson": "Continue lesson",
+    "startPractice": "Start practice",
+    "switchLanguage": "Switch language (English / বাংলা)",
+    "toggleTheme": "Turn dark mode on or off"
+  },
+  "premium": {
+    "title": "Unlock every lesson",
+    "body": "Free through your school, or upgrade to Premium.",
+    "cta": "See Premium",
+    "sponsored": "Sponsored by your school"
+  },
+  "footer": {
+    "tagline": "Learn Bangla Sign Language step by step, then use it every day.",
+    "product": "Product",
+    "organizations": "For organizations",
+    "company": "Company",
+    "copyright": "© {year} Beyond Silence. Built for Aethermind 2026.",
+    "honesty": "AI results in this demo are simulated."
+  },
+  "comingSoon": {
+    "body": "This page is on its way. It is built in an upcoming step of the project."
+  },
+  "kit": {
+    "title": "Component kit",
+    "devOnly": "Developers only",
+    "body": "Every shared component in every state. Switch the theme and the language to check both modes.",
+    "states": {
+      "default": "Default",
+      "hover": "Hover",
+      "focus": "Focus",
+      "active": "Active",
+      "disabled": "Disabled",
+      "loading": "Loading"
+    },
+    "sections": {
+      "button": "Button",
+      "chip": "Chip",
+      "badge": "Badge and tags",
+      "input": "Input and select",
+      "tabs": "Tabs",
+      "switch": "Switch",
+      "accordion": "Accordion",
+      "progress": "Progress and scores",
+      "card": "Card and skeleton",
+      "kpi": "KPI tiles and top bar parts",
+      "overlays": "Dialog, sheet, tooltip and toast",
+      "motion": "Reveal and stagger"
+    },
+    "variants": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "outline": "Outline",
+      "ghost": "Ghost",
+      "destructive": "Destructive",
+      "sizes": "Sizes",
+      "chip": "Filter chip (active = selected)",
+      "neutral": "Neutral",
+      "solid": "Solid",
+      "accent": "Alert",
+      "warning": "Almost right",
+      "input": "Text input",
+      "cardDefault": "Default card",
+      "cardHover": "Hovered card",
+      "cardHero": "Hero card",
+      "cardLocked": "Locked card"
+    },
+    "sample": {
+      "button": "Add sign",
+      "small": "Small",
+      "large": "Large",
+      "chip": "Daily use",
+      "input": "Search signs",
+      "invalidLabel": "School code",
+      "invalidMessage": "That code did not work. Check it and try again.",
+      "selectLabel": "Video speed",
+      "tabsLabel": "Video view",
+      "tabFront": "Front",
+      "tabSide": "Side",
+      "tabSlow": "Slow motion",
+      "tabFrontBody": "The signer faces the camera.",
+      "tabSideBody": "The signer turns to the side so you can see hand depth.",
+      "switch_off": "Mirror video",
+      "switch_on": "Left-handed mode",
+      "switch_disabled": "High contrast (disabled)",
+      "q1": "Do I need a camera?",
+      "q1Answer": "No. You can practice with a sample video too.",
+      "q2": "Is the score real AI?",
+      "q2Answer": "Not yet. In this demo every score is simulated.",
+      "progress": "Lesson progress",
+      "ringLabel": "Daily goal: {done} of {goal} minutes",
+      "cardBody": "A short line that explains the card.",
+      "cardLockedBody": "Part of Premium, or free through your school.",
+      "kpiStreak": "Day streak",
+      "kpiSigns": "Signs learned",
+      "kpiSignsHint": "Out of 30 in level 1",
+      "kpiAccuracy": "Average match",
+      "avatar": "Demo learner: Rina",
+      "openDialog": "Open dialog",
+      "dialogTitle": "Leave this lesson?",
+      "dialogBody": "Your progress so far is saved.",
+      "cancel": "Stay",
+      "confirm": "Leave",
+      "openSheet": "Open side sheet",
+      "sheetTitle": "Lesson notes",
+      "hoverMe": "Hover or focus me",
+      "tooltip": "Tooltips explain icon buttons",
+      "showToast": "Show a toast",
+      "toast": "Nice work! Sign saved.",
+      "reveal": "This box rises and fades in once when you scroll to it."
     }
   }
 }

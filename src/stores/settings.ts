@@ -15,6 +15,8 @@ export interface SettingsState {
   highContrast: boolean;
   leftHanded: boolean;
   videoSpeed: VideoSpeed;
+  /** Desktop sidebar shown as the 72 px icon rail. */
+  sidebarCollapsed: boolean;
 }
 
 interface SettingsActions {
@@ -24,6 +26,7 @@ interface SettingsActions {
   setHighContrast: (highContrast: boolean) => void;
   setLeftHanded: (leftHanded: boolean) => void;
   setVideoSpeed: (videoSpeed: VideoSpeed) => void;
+  setSidebarCollapsed: (sidebarCollapsed: boolean) => void;
   reset: () => void;
 }
 
@@ -34,6 +37,7 @@ export const defaultSettings: SettingsState = {
   highContrast: false,
   leftHanded: false,
   videoSpeed: 1,
+  sidebarCollapsed: false,
 };
 
 export const useSettings = create<SettingsState & SettingsActions>()(
@@ -46,6 +50,7 @@ export const useSettings = create<SettingsState & SettingsActions>()(
       setHighContrast: (highContrast) => set({ highContrast }),
       setLeftHanded: (leftHanded) => set({ leftHanded }),
       setVideoSpeed: (videoSpeed) => set({ videoSpeed }),
+      setSidebarCollapsed: (sidebarCollapsed) => set({ sidebarCollapsed }),
       reset: () => set(defaultSettings),
     }),
     {
