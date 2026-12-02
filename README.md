@@ -5,12 +5,6 @@ talk with anyone.** Learning comes first; sign → text translation is the suppo
 
 Built for **Aethermind 2026** (BRAC University Computer Club), Edtech track.
 
-|             |                                                   |
-| ----------- | ------------------------------------------------- |
-| Live mockup | _add the Vercel production URL before submitting_ |
-| Video pitch | _add the YouTube link before submitting_          |
-| Pitch deck  | _add the Google Drive PDF link before submitting_ |
-
 > **Round 1 = static frontend mockup. All AI results are simulated.**
 > Every practice score, feedback tip and translation is scripted and labeled
 > "Demo: simulated". There is no backend, no database, no API, no login and no AI/ML code
@@ -41,7 +35,6 @@ As the rulebook asks (§7.2), here is every AI tool that helped make this projec
 | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | [Claude Code](https://claude.com/claude-code) (Anthropic) | Writing and reviewing the frontend code, the English and Bangla UI text, and the project docs in `docs/` |
 
-_Team: add any other AI tool you used for the deck, the video, images, audio or research._
 Any image or video made fully by AI is labeled "AI-generated" where it appears.
 
 ## Libraries and tools
